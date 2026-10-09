@@ -3,6 +3,7 @@ import json
 import random
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 from examshell.session import Session
@@ -117,6 +118,28 @@ class ShellTest(unittest.TestCase):
         session.submit(True)
         sh.do_grademe("")
         self.assertIn("No current exercise", out.getvalue())
+
+    def test_keyboard_interrupt_ends_cleanly(self):
+        with mock.patch("examshell.shell.grade", side_effect=KeyboardInterrupt):
+            out, _ = self.run_shell("grademe\n")
+        self.assertEqual(out.count("Final score"), 1)
+        self.assertEqual(len(self.store.data["sessions"]), 1)
+
+    def test_exception_propagates_after_finish(self):
+        with mock.patch("examshell.shell.grade", side_effect=RuntimeError("boom")):
+            with self.assertRaises(RuntimeError):
+                self.run_shell("grademe\n")
+        self.assertEqual(len(self.store.data["sessions"]), 1)
+
+    def test_grademe_after_rendu_deleted_fails_cleanly(self):
+        import shutil
+        session = Session(self.exos, "04", random.Random(0), clock=self.clock)
+        out = io.StringIO()
+        sh = ExamShell(session, self.work, self.store, stdin=io.StringIO(""), stdout=out)
+        sh._present()
+        shutil.rmtree(self.work / "rendu")
+        sh.do_grademe("")
+        self.assertIn("Failure", out.getvalue())
 
     def test_quit_prints_final_score_once(self):
         out, _ = self.run_shell("quit\n")

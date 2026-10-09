@@ -30,9 +30,13 @@ class ExamShell(cmd.Cmd):
 
     # --- lifecycle -------------------------------------------------
     def run(self):
-        self._present()
-        self.cmdloop(intro=None)
-        self._finish()
+        try:
+            self._present()
+            self.cmdloop(intro=None)
+        except KeyboardInterrupt:
+            self.say("")
+        finally:
+            self._finish()
 
     def _present(self):
         ex = self.session.current
