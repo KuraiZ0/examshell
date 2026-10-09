@@ -1,0 +1,42 @@
+{
+  "id": 4,
+  "level": 2,
+  "difficulty": "easy",
+  "name": "py_mirror_matrix",
+  "file": "py_mirror_matrix.py",
+  "description": {
+    "en": "Given a 2D matrix (list of lists), return a new matrix where each row\nis reversed.",
+    "de": "Schreibe eine Funktion, die eine 2D-Matrix horizontal spiegelt, indem jede Zeile umgekehrt wird.\n\nDie Funktion soll:\n- Eine 2D-Liste (Matrix) aus ganzen Zahlen als Eingabe nehmen\n- Eine neue 2D-Liste zurückgeben, in der jede Zeile horizontal umgekehrt ist\n- Matrizen beliebiger Größe (quadratisch oder rechteckig) verarbeiten\n- Die ursprüngliche Zeilenreihenfolge beibehalten\n- Die ursprüngliche Matrix nicht verändern",
+    "fr": "Écris une fonction qui miroite une matrice 2D horizontalement en inversant chaque ligne.\n\nLa fonction doit :\n- Prendre une liste 2D (matrice) d’entiers en entrée\n- Retourner une nouvelle liste 2D où chaque ligne est inversée horizontalement\n- Gérer des matrices de toute taille (carrées ou rectangulaires)\n- Conserver l’ordre d’origine des lignes\n- Ne pas modifier la matrice d’origine",
+    "es": "Escribe una función que espeje una matriz 2D horizontalmente invirtiendo cada fila.\n\nLa función debe:\n- Recibir una lista 2D (matriz) de enteros\n- Devolver una nueva lista 2D donde cada fila esté invertida horizontalmente\n- Manejar matrices de cualquier tamaño (cuadradas o rectangulares)\n- Conservar el orden original de las filas\n- No modificar la matriz original",
+    "it": "Scrivi una funzione che specchia una matrice 2D in orizzontale invertendo ogni riga.\n\nLa funzione deve:\n- Prendere in input una lista 2D (matrice) di interi\n- Restituire una nuova lista 2D in cui ogni riga è invertita orizzontalmente\n- Gestire matrici di qualsiasi dimensione (quadrate o rettangolari)\n- Preservare l’ordine originale delle righe\n- Non modificare la matrice originale",
+    "ru": "Напишите функцию, которая принимает двумерную матрицу (список списков) и возвращает новую матрицу, в которой каждая строка перевернута по горизонтали.",
+    "tr": "2B bir matris (listeler listesi) verildiğinde, her satırın tersine çevrildiği yeni bir matris döndürün.",
+    "zh": "给定一个二维矩阵（列表的列表），返回一个新矩阵，其中每一行都被水平反转。",
+    "ar": "بناءً على مصفوفة ثنائية الأبعاد (قائمة من القوائم)، أرجع مصفوفة جديدة يتم فيها عكس عناصر كل صف أفقياً."
+  },
+  "signature": "def mirror_matrix(matrix: list[list[int]]) -> list[list[int]]:",
+  "examples": [
+    {
+      "input": "mirror_matrix([[1,2,3],[4,5,6]])",
+      "output": "[[3,2,1],[6,5,4]]"
+    },
+    {
+      "input": "mirror_matrix([[1,2],[3,4],[5,6]])",
+      "output": "[[2,1],[4,3],[6,5]]"
+    },
+    {
+      "input": "mirror_matrix([[7]])",
+      "output": "[[7]]"
+    },
+    {
+      "input": "mirror_matrix([[1,2,3,4]])",
+      "output": "[[4,3,2,1]]"
+    },
+    {
+      "input": "mirror_matrix([[-1,-2],[-3,-4]])",
+      "output": "[[-2,-1],[-4,-3]]"
+    }
+  ],
+  "forbidden": []
+}

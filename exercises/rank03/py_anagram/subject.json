@@ -1,0 +1,46 @@
+{
+  "id": 9,
+  "level": 4,
+  "difficulty": "medium",
+  "name": "py_anagram",
+  "file": "py_anagram.py",
+  "description": {
+    "en": "Write a function that checks if two strings are anagrams.\nThey must contain exactly the same letters with the same quantity,\nignoring case and spaces.",
+    "de": "Schreibe eine Funktion, die prüft, ob zwei Zeichenketten Anagramme sind. Sie müssen genau dieselben Buchstaben in derselben Anzahl enthalten, wobei Groß-/Kleinschreibung und Leerzeichen ignoriert werden.",
+    "fr": "Écris une fonction qui vérifie si deux chaînes sont des anagrammes. Elles doivent contenir exactement les mêmes lettres avec les mêmes quantités, en ignorant la casse et les espaces.",
+    "es": "Escribe una función que verifique si dos cadenas son anagramas. Deben contener exactamente las mismas letras en las mismas cantidades, ignorando mayúsculas/minúsculas y espacios.",
+    "it": "Scrivi una funzione che verifichi se due stringhe sono anagrammi. Devono contenere esattamente le stesse lettere con le stesse quantità, ignorando maiuscole/minuscole e spazi.",
+    "ru": "Напишите функцию, которая проверяет, являются ли две строки анаграммами. Они должны содержать точно такие же буквы в одинаковом количестве, без учета регистра и пробелов.",
+    "tr": "İki dizenin anagram olup olmadığını kontrol eden bir fonksiyon yazın. Büyük/küçük harf ve boşluklar yok sayılarak, tam olarak aynı harfleri aynı miktarda içermelidirler.",
+    "zh": "编写一个函数，检查两个字符串是否为变位词（Anagram）。两个字符串必须包含完全相同的字母和相同数量，忽略大小写和空格。",
+    "ar": "اكتب دالة تتحقق مما إذا كانت سلسلتان نصيتان عبارة عن جناس ناقص (Anagrams).\nيجب أن تحتوي السلسلتان على نفس الأحرف تماماً وبنفس الكميات، مع تجاهل حالة الأحرف والمسافات."
+  },
+  "signature": "def anagram(s1: str, s2: str) -> bool:",
+  "examples": [
+    {
+      "input": "anagram(\"listen\", \"silent\")",
+      "output": "True"
+    },
+    {
+      "input": "anagram(\"Triangle\", \"Integral\")",
+      "output": "True"
+    },
+    {
+      "input": "anagram(\"Dormitory\", \"Dirty Room\")",
+      "output": "True"
+    },
+    {
+      "input": "anagram(\"hello\", \"world\")",
+      "output": "False"
+    },
+    {
+      "input": "anagram(\"\", \"\")",
+      "output": "True"
+    },
+    {
+      "input": "anagram(\"abc\", \"abcc\")",
+      "output": "False"
+    }
+  ],
+  "forbidden": []
+}

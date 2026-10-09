@@ -1,0 +1,50 @@
+{
+  "id": 3,
+  "level": 2,
+  "difficulty": "easy",
+  "name": "py_list_intersection_finder",
+  "file": "py_list_intersection_finder.py",
+  "description": {
+    "en": "Write a function that finds the intersection of multiple sorted lists.\nReturn a new list containing elements that appear in ALL input lists, in sorted order.\n\nThe function should:\n- Return elements that appear in ALL lists\n- Result should be sorted in ascending order\n- Remove duplicates from the result\n- Handle empty input or empty lists gracefully\n- If any list is empty, the intersection is empty",
+    "de": "Schreibe eine Funktion, die die Schnittmenge mehrerer sortierter Listen findet. Gibt eine neue Liste zurück, die die Elemente enthält, die in ALLEN Eingabelisten vorkommen, in sortierter Reihenfolge.\n\nDie Funktion sollte:\n- Elemente zurückgeben, die in ALLEN Listen vorkommen\n- Das Ergebnis sollte in aufsteigender Reihenfolge sortiert sein\n- Duplikate aus dem Ergebnis entfernen\n- Leere Eingaben oder leere Listen ordnungsgemäß behandeln\n- Wenn eine Liste leer ist, ist die Schnittmenge leer",
+    "fr": "Écris une fonction qui trouve l'intersection de plusieurs listes triées. Renvoyez une nouvelle liste contenant les éléments qui apparaissent dans TOUTES les listes d'entrée, dans l'ordre trié.\n\nLa fonction doit :\n- Renvoyer les éléments qui apparaissent dans TOUTES les listes\n- Le résultat doit être trié par ordre croissant\n- Supprimer les doublons du résultat\n- Gérer proprement les entrées vides ou les listes vides\n- Si une liste est vide, l'intersection est vide",
+    "es": "Escribe una función que encuentre la intersección de varias listas ordenadas. Devuelve una nueva lista que contenga los elementos que aparecen en TODAS las listas de entrada, en orden ordenado.\n\nLa función debe:\n- Devolver los elementos que aparecen en TODAS las listas\n- El resultado debe estar ordenado en orden ascendente\n- Eliminar duplicados del resultado\n- Manejar adecuadamente las entradas vacías o listas vacías\n- Si alguna lista está vacía, la intersección está vacía",
+    "it": "Scrivi una funzione che trovi l'intersezione di più liste ordinate. Restituisci una nuova lista contenente gli elementi che appaiono in TUTTE le liste di input, in ordine ordinato.\n\nLa funzione deve:\n- Restituire gli elementi che appaiono in TUTTE le liste\n- Il risultato deve essere ordinato in ordine crescente\n- Rimuovere i duplicati dal risultato\n- Gestire correttamente gli input vuoti o le liste vuote\n- Se una qualsiasi lista è vuota, l'intersezione è vuota",
+    "ru": "Напишите функцию, которая находит пересечение нескольких отсортированных списков. Возвращайте новый список, содержащий элементы, которые присутствуют во ВСЕХ входных списках, в отсортированном порядке.\n\nФункция должна:\n- Возвращать элементы, присутствующие во ВСЕХ списках\n- Результат должен быть отсортирован по возрастанию\n- Удалять дубликаты из результата\n- Корректно обрабатывать пустой ввод или пустые списки\n- Если какой-либо список пуст, пересечение считается пустым",
+    "tr": "Verilen tüm tamsayı listelerinde bulunan ortak elemanları bulun. Artan düzende sıralanmış benzersiz ortak elemanları döndürün.\n\n- Herhangi bir liste boşsa veya ortak eleman yoksa boş liste döndürün\n- Çıktıda benzersizliği koruyun",
+    "zh": "找出存在于所有给定整数列表中的公共元素。返回按升序排序的唯一公共元素。\n\n- 如果任何列表为空或不存在公共元素，则返回空列表\n- 确保输出中元素的唯一性",
+    "ar": "ابحث عن العناصر المشتركة الموجودة في جميع قوائم الأعداد الصحيحة المعطاة. أرجع العناصر المشتركة الفريدة مرتبة تصاعدياً.\n\n- أرجع قائمة فارغة إذا كانت أي قائمة فارغة أو في حال عدم وجود عناصر مشتركة\n- الحفاظ على تفرد العناصر وعدم التكرار في المخرجات"
+  },
+  "signature": "def list_intersection_finder(lists: list[list[int]]) -> list[int]:",
+  "examples": [
+    {
+      "input": "list_intersection_finder([[1, 2, 3], [2, 3, 4], [2, 3, 5]])",
+      "output": "[2, 3]"
+    },
+    {
+      "input": "list_intersection_finder([[1, 2, 3, 4], [2, 4, 6, 8], [4, 8, 12]])",
+      "output": "[4]"
+    },
+    {
+      "input": "list_intersection_finder([[1, 1, 2, 3], [1, 2, 2, 3], [1, 2, 3, 3]])",
+      "output": "[1, 2, 3]"
+    },
+    {
+      "input": "list_intersection_finder([[1, 2, 3], [4, 5, 6]])",
+      "output": "[]"
+    },
+    {
+      "input": "list_intersection_finder([])",
+      "output": "[]"
+    },
+    {
+      "input": "list_intersection_finder([[1, 2, 3], []])",
+      "output": "[]"
+    },
+    {
+      "input": "list_intersection_finder([[5]])",
+      "output": "[5]"
+    }
+  ],
+  "forbidden": []
+}

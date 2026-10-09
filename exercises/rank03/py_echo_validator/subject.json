@@ -1,0 +1,50 @@
+{
+  "id": 3,
+  "level": 2,
+  "difficulty": "easy",
+  "name": "py_echo_validator",
+  "file": "py_echo_validator.py",
+  "description": {
+    "en": "Write a function that checks if a string is a palindrome,\nignoring spaces and case, only consider alphabetic characters\nfor the comparison.",
+    "de": "Schreibe eine Funktion, die prüft, ob ein String ein Palindrom ist - Leerzeichen und Groß-/Kleinschreibung ignorieren; nur alphabetische Zeichen für den Vergleich berücksichtigen.",
+    "fr": "Écris une fonction qui vérifie si une chaîne est un palindrome, en ignorant espaces et casse, et en ne considérant que les caractères alphabétiques pour la comparaison.",
+    "es": "Escribe una función que compruebe si una cadena es un palíndromo, ignorando espacios y mayúsculas/minúsculas, y considerando solo caracteres alfabéticos en la comparación.",
+    "it": "Scrivi una funzione che verifichi se una stringa è palindroma, ignorando spazi e maiuscole/minuscole e considerando solo i caratteri alfabetici nel confronto.",
+    "ru": "Напишите функцию, которая проверяет, является ли строка палиндромом, игнорируя пробелы и регистр. Для сравнения учитывайте только буквы.",
+    "tr": "Bir dizenin palindrom olup olmadığını kontrol eden bir fonksiyon yazın. Boşlukları ve büyük/küçük harfleri yok sayın, karşılaştırma için yalnızca alfabetik karakterleri dikkate alın.",
+    "zh": "编写一个函数，检查字符串是否为回文串。忽略空格和大小写，仅比较字母字符。",
+    "ar": "اكتب دالة تتحقق مما إذا كانت السلسلة النصية متناظرة (Palindrome)، مع تجاهل المسافات وحالة الأحرف، ومراعاة الأحرف الهجائية فقط أثناء المقارنة."
+  },
+  "signature": "def echo_validator(text: str) -> bool:",
+  "examples": [
+    {
+      "input": "echo_validator(\"racecar\")",
+      "output": "True"
+    },
+    {
+      "input": "echo_validator(\"A man a plan a canal Panama\")",
+      "output": "True"
+    },
+    {
+      "input": "echo_validator(\"race a car\")",
+      "output": "False"
+    },
+    {
+      "input": "echo_validator(\"Was it a car or a cat I saw\")",
+      "output": "True"
+    },
+    {
+      "input": "echo_validator(\"hello\")",
+      "output": "False"
+    },
+    {
+      "input": "echo_validator(\"Madam Im Adam\")",
+      "output": "True"
+    },
+    {
+      "input": "echo_validator(\"\")",
+      "output": "False"
+    }
+  ],
+  "forbidden": []
+}

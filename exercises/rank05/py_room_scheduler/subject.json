@@ -1,0 +1,30 @@
+{
+  "id": 4,
+  "level": 2,
+  "difficulty": "medium",
+  "name": "py_room_scheduler",
+  "file": "py_room_scheduler.py",
+  "description": {
+    "en": "Write a function that determines the minimum number of meeting rooms required to schedule a list of meeting time intervals without overlap, and assigns meetings to rooms.\n\nEach meeting is represented as a list of two integers `[start_time, end_time]`.\n\nThe function should:\n- Sort meetings by start time and assign them to available rooms sequentially.\n- Return a dictionary containing:\n  - `\"total_rooms\"`: the integer count of rooms required.\n  - `\"schedule\"`: a list of lists containing the scheduled intervals for each room.\n- If the input list is empty, return `{\"total_rooms\": 0, \"schedule\": []}`.",
+    "de": "Schreibe eine Funktion, die die minimale Anzahl an Besprechungsräumen ermittelt und Besprechungen ohne Überlappungen zuweist.\n\nJedes Meeting ist eine Liste `[start_time, end_time]`.\n\nDie Funktion soll:\n- Ein Dictionary mit `\"total_rooms\"` (Anzahl) und `\"schedule\"` (Liste der Räume mit Meetings) zurückgeben.\n- Bei leerer Liste `{\"total_rooms\": 0, \"schedule\": []}` zurückgeben.",
+    "fr": "Écris une fonction qui détermine le nombre minimal de salles de réunion nécessaires et attribue les créneaux sans chevauchement.\n\nChaque réunion est une liste `[start_time, end_time]`.\n\nLa fonction doit :\n- Renvoyer un dictionnaire avec `\"total_rooms\"` (nombre de salles) et `\"schedule\"` (créneaux attribués par salle).\n- Renvoyer `{\"total_rooms\": 0, \"schedule\": []}` si la liste est vide.",
+    "es": "Escribe una función que determine el número mínimo de salas de reuniones necesarias y asigne las reuniones sin solapamientos.\n\nCada reunión es una lista `[start_time, end_time]`.\n\nLa función debe:\n- Devolver un diccionario con `\"total_rooms\"` (número de salas) y `\"schedule\"` (reuniones asignadas por sala).\n- Devolver `{\"total_rooms\": 0, \"schedule\": []}` si la lista está vacía.",
+    "it": "Scrivi una funzione che determini il numero minimo di sale riunioni necessarie e assegni i meeting senza sovrapposizioni.\n\nOgni riunione è una lista `[start_time, end_time]`.\n\nLa funzione deve:\n- Restituire un dizionario con `\"total_rooms\"` (conteggio sale) e `\"schedule\"` (meeting assegnati per sala).\n- Restituire `{\"total_rooms\": 0, \"schedule\": []}` se la lista è vuota.",
+    "ru": "Напишите функцию, которая определяет минимальное количество переговорных комнат для расписания встреч без наложений и распределяет встречи по комнатам.\n\nКаждая встреча представлена списком `[start_time, end_time]`.\n\nФункция должна:\n- Возвращать словарь с `\"total_rooms\"` (количество комнат) и `\"schedule\"` (список встреч для каждой комнаты).\n- Возвращать `{\"total_rooms\": 0, \"schedule\": []}`, если список пуст.",
+    "tr": "Toplantı zaman aralıklarını çakışmasız zamanlamak için gereken minimum oda sayısını belirleyen ve toplantıları odalara atayan bir fonksiyon yazın.\n\nHer toplantı `[başlangıç, bitiş]` listesi olarak temsil edilir.\n\nFonksiyon şunları yapmalıdır:\n- `\"total_rooms\"` (gerekli oda sayısı) ve `\"schedule\"` (oda bazında toplantı listesi) içeren bir sözlük döndürmelidir.\n- Liste boşsa `{\"total_rooms\": 0, \"schedule\": []}` döndürmelidir.",
+    "zh": "编写一个函数，计算无重叠安排会议时间段所需的最少会议室数量，并将会议分配到各个房间。\n\n每个会议由 `[start_time, end_time]` 列表表示。\n\n该函数应该：\n- 返回一个包含以下键的字典：\n  - `\"total_rooms\"`：所需会议室的整数数量。\n  - `\"schedule\"`：每个房间安排的会议列表。\n- 如果输入列表为空，则返回 `{\"total_rooms\": 0, \"schedule\": []}`。",
+    "ar": "اكتب دالة تحسب الحد الأدنى لعدد قاعات الاجتماعات المطلوبة وتوزع الفترات الزمنية للاجتماعات بدون تداخل.\n\nيمثل كل اجتماع كقائمة `[start_time, end_time]`.\n\nيجب على الدالة:\n- إرجاع قاموس يحتوي على:\n  - `\"total_rooms\"`: عدد القاعات المطلوبة.\n  - `\"schedule\"`: قائمة تحتوي على الفترات المجدولة لكل قاعة.\n- إرجاع `{\"total_rooms\": 0, \"schedule\": []}` إذا كانت القائمة فارغة."
+  },
+  "signature": "def py_room_scheduler(meetings: list[list[int]]) -> dict[str, Any]:",
+  "examples": [
+    {
+      "input": "py_room_scheduler([[0, 30], [5, 10], [15, 20]])",
+      "output": "{\"total_rooms\": 2, \"schedule\": [[[0, 30]], [[5, 10], [15, 20]]]}"
+    },
+    {
+      "input": "py_room_scheduler([])",
+      "output": "{\"total_rooms\": 0, \"schedule\": []}"
+    }
+  ],
+  "forbidden": []
+}

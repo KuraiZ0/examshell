@@ -1,0 +1,36 @@
+{
+  "id": 3,
+  "level": 2,
+  "difficulty": "medium",
+  "name": "py_graph_cycle_detector",
+  "file": "py_graph_cycle_detector.py",
+  "description": {
+    "en": "Write a function that determines whether a directed graph contains at least one cycle.\n\nThe function takes a dictionary representing an adjacency list where keys are integer node IDs and values are lists of integer neighbor node IDs.\n\nThe function should:\n- Return True if the directed graph contains a cycle.\n- Return False if the graph is acyclic or if the input graph dictionary is empty.\n- Correctly handle graphs with multiple disconnected components.",
+    "de": "Schreibe eine Funktion, die bestimmt, ob ein gerichteter Graph mindestens einen Zyklus enthält.\n\nDie Funktion erhält ein Dictionary als Adjazenzliste.\n- Gibt True zurück, wenn ein Zyklus existiert.\n- Gibt False zurück, wenn der Graph azyklisch oder leer ist.",
+    "fr": "Écris une fonction qui détermine si un graphe orienté contient au moins un cycle.\n\nLa fonction prend un dictionnaire représentant une liste d'adjacence.\n- Renvoie True si le graphe contient un cycle.\n- Renvoie False si le graphe est acyclique ou vide.",
+    "es": "Escribe una función que determine si un grafo dirigido contiene al menos un ciclo.\n\nLa función toma un diccionario que representa una lista de adyacencia.\n- Devuelve True si el grafo contiene un ciclo.\n- Devuelve False si el grafo es acíclico o está vacío.",
+    "it": "Scrivi una funzione che determini se un grafo diretto contiene almeno un ciclo.\n\nLa funzione prende un dizionario che representa una lista di adiacenza.\n- Restituisce True se il grafo contiene un ciclo.\n- Restituisce False se il grafo è aciclico o vuoto.",
+    "ru": "Напишите функцию, которая определяет, содержит ли ориентированный граф хотя бы один цикл.\n\nФункция принимает словарь, представляющий список смежности.\n- Возвращает True, если граф содержит цикл.\n- Возвращает False, если граф ацикличен или пуст.",
+    "tr": "Yönlü bir grafın en az bir döngü içerip içermediğini belirleyen bir fonksiyon yazın.\n\nFonksiyon, komşuluk listesi sözlüğünü alır.\n- Döngü varsa True döndürür.\n- Graf döngüsüzse veya boşsa False döndürür.",
+    "zh": "编写一个函数，判断有向图中是否包含至少一个环。\n\n函数接收一个表示邻接表的字典。\n- 如果包含环则返回 True。\n- 如果无环或为空则返回 False。",
+    "ar": "اكتب دالة تحدد ما إذا كان الرسم البياني الموجّه يحتوي على دورة واحدة على الأقل.\n\nتأخذ الدالة قاموساً يمثل قائمة المجاورة.\n- تُرجع True إذا كان الرسم البياني يحتوي على دورة.\n- تُرجع False إذا كان الرسم البياني لا دورياً أو فارغاً."
+  },
+  "signature": "def py_graph_cycle_detector(graph: dict[int, list[int]]) -> bool:",
+  "examples": [
+    {
+      "input": "py_graph_cycle_detector({0: [1], 1: [2], 2: [0]})",
+      "output": "True"
+    },
+    {
+      "input": "py_graph_cycle_detector({0: [1], 1: [2], 2: []})",
+      "output": "False"
+    },
+    {
+      "input": "py_graph_cycle_detector({})",
+      "output": "False"
+    }
+  ],
+  "forbidden": [
+    "graphlib.TopologicalSorter"
+  ]
+}

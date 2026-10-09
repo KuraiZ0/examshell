@@ -1,0 +1,42 @@
+{
+  "id": 13,
+  "level": 5,
+  "difficulty": "hard",
+  "name": "py_twist_sequence",
+  "file": "py_twist_sequence.py",
+  "description": {
+    "en": "Write a function that rotates an array to the right by k positions.\nRotating right by k means the last k elements move to the front.",
+    "de": "Schreibe eine Funktion, die ein Array um k Positionen nach rechts rotiert. Nach rechts rotieren bedeutet, dass die letzten k Elemente an den Anfang des Arrays verschoben werden.",
+    "fr": "Écris une fonction qui effectue une rotation à droite d'un tableau de k positions. Une rotation à droite de k signifie que les k derniers éléments sont déplacés vers l'avant.",
+    "es": "Escribe una función que rote un array a la derecha k posiciones. Rotar a la derecha k posiciones significa que los últimos k elementos se mueven al principio del array.",
+    "it": "Scrivi una funzione che ruoti un array a destra di k posizioni. Ruotare a destra di k significa che gli ultimi k elementi vengono spostati all'inizio.",
+    "ru": "Напишите функцию, которая сдвигает массив вправо на k позиций. Сдвиг вправо на k позиций означает, что последние k элементов переносятся в начало.",
+    "tr": "Bir diziyi k pozisyon kadar sağa döndüren bir fonksiyon yazın.\nk kadar sağa döndürmek, son k elemanın başa taşınması anlamına gelir.",
+    "zh": "编写一个函数，将数组向右轮转 k 个位置。\n向右轮转 k 意味着最后的 k 个元素移动到最前面。",
+    "ar": "اكتب دالة تقوم بتدوير مصفوفة إلى اليمين بمقدار k موضعاً.\nالتدوير إلى اليمين بمقدار k يعني انتقال آخر k عنصر إلى مقدمة المصفوفة."
+  },
+  "signature": "def twist_sequence(arr: list[int], k: int) -> list[int]:",
+  "examples": [
+    {
+      "input": "twist_sequence([1,2,3,4,5], 2)",
+      "output": "[4,5,1,2,3]"
+    },
+    {
+      "input": "twist_sequence([1,2,3], 1)",
+      "output": "[3,1,2]"
+    },
+    {
+      "input": "twist_sequence([1,2,3,4], 0)",
+      "output": "[1,2,3,4]"
+    },
+    {
+      "input": "twist_sequence([1,2,3], 5)",
+      "output": "[2,3,1]"
+    },
+    {
+      "input": "twist_sequence([], 3)",
+      "output": "[]"
+    }
+  ],
+  "forbidden": []
+}

@@ -1,0 +1,44 @@
+{
+  "id": 1,
+  "level": 1,
+  "difficulty": "easy",
+  "name": "py_array_rotation_detector",
+  "file": "py_array_rotation_detector.py",
+  "description": {
+    "en": "Write a Python function that takes two lists (arrays) as parameters and determines if the second list is a rotation of the first list (left or right).\n\nA rotation means that the elements are shifted circularly. For example, shifting [1, 2, 3] to the right by one position results in [3, 1, 2].\n\nThe function must return True if arr2 is a rotation of arr1, and False otherwise.\nIf the arrays have different lengths, they cannot be rotations of each other.\nTwo empty arrays are considered rotations of each other.",
+    "de": "Schreibe eine Python-Funktion, die zwei Listen (Arrays) als Parameter erhält und ermittelt, ob die zweite Liste eine Rotation der ersten Liste ist (nach links oder rechts).\n\nEine Rotation bedeutet, dass die Elemente kreisförmig verschoben werden. Beispielsweise führt das Verschieben von [1, 2, 3] um eine Position nach rechts zu [3, 1, 2].\n\nDie Funktion muss True zurückgeben, wenn arr2 eine Rotation von arr1 ist, andernfalls False.\nWenn die Arrays unterschiedliche Längen haben, können sie keine Rotationen voneinander sein.\nZwei leere Arrays werden als Rotationen voneinander betrachtet.",
+    "fr": "Écris une fonction Python qui prend deux listes (tableaux) en paramètres et détermine si la deuxième liste est une rotation de la première (à gauche ou à droite).\n\nUne rotation signifie que les éléments sont décalés de manière circulaire. Par exemple, décaler [1, 2, 3] vers la droite d'une position donne [3, 1, 2].\n\nLa fonction doit renvoyer True si arr2 est une rotation de arr1, et False sinon.\nSi les tableaux ont des longueurs différentes, ils ne peuvent pas être des rotations l'un de l'autre.\nDeux tableaux vides sont considérés comme des rotations l'un de l'autre.",
+    "es": "Escribe una función en Python que tome dos listas (matrices) como parámetros y determine si la segunda lista es una rotación de la primera (hacia la izquierda o hacia la derecha).\n\nUna rotación significa que los elementos se desplazan de forma circular. Por ejemplo, desplazar [1, 2, 3] a la derecha una posición da como resultado [3, 1, 2].\n\nLa función debe devolver True si arr2 es una rotación de arr1, y False en caso contrario.\nSi las matrices tienen longitudes diferentes, no pueden ser rotaciones entre sí.\nDos matrices vacías se consideran rotaciones entre sí.",
+    "it": "Scrivi una funzione Python che prenda due liste (array) come parametri e determini se la seconda lista è una rotazione della prima lista (a sinistra o a destra).\n\nUna rotazione significa que gli elementi vengono spostati in modo circolare. Ad esempio, spostare [1, 2, 3] a destra di una posizione produce [3, 1, 2].\n\nLa funzione deve restituire True se arr2 è una rotazione di arr1, e False altrimenti.\nSe gli array hanno lunghezze diverse, non possono essere rotazioni l'uno dell'altro.\nDue array vuoti sono considerati rotazioni l'uno dell'altro.",
+    "ru": "Напишите функцию на Python, которая принимает два списка (массива) и определяет, является ли второй список циклической ротацией первого (влево или вправо).\n\nЦиклическая ротация означает, что элементы сдвигаются по кругу. Например, сдвиг [1, 2, 3] вправо на одну позицию дает [3, 1, 2].\n\nФункция должна возвращать True, если второй список является ротацией первого, и False в противном случае.\nЕсли списки имеют разную длину, они не могут быть ротациями друг друга.\nДва пустых списка считаются ротациями друг друга.",
+    "tr": "array2'nin array1'in bir döndürmesi (rotasyonu) olup olmadığını belirleyin. Bir döndürme, göreceli sırayı koruyarak elemanları döngüsel olarak kaydırır.\n\n- array2 array1'in geçerli bir döndürmesiyse True döndürün\n- Aksi halde veya dizi uzunlukları farklıysa False döndürün\n- Boş dizileri işleyin (iki boş dizi geçerli bir döndürme sayılır)",
+    "zh": "判断 array2 是否为 array1 的循环旋转。旋转是指在保持元素相对顺序的同时循环移位元素。\n\n- 如果 array2 是 array1 的有效旋转，则返回 True\n- 否则或当两数组长度不同时返回 False\n- 处理空数组（两个空数组视为有效旋转）",
+    "ar": "حدد ما إذا كانت المصفوفة array2 تمثل تدويراً للمصفوفة array1. يؤدي التدوير إلى إزاحة العناصر دورياً مع الحفاظ على الترتيب النسبي.\n\n- أرجع True إذا كانت array2 تدويراً صحيحاً لـ array1\n- أرجع False خلاف ذلك أو إذا اختلفت أطوال المصفوفتين\n- التعامل مع المصفوفات الفارغة (تُعتبر المصفوفتان الفارغتان تدويراً صحيحاً)"
+  },
+  "signature": "def array_rotation_detector(arr1: list, arr2: list) -> bool:",
+  "examples": [
+    {
+      "input": "array_rotation_detector([1, 2, 3, 4, 5], [4, 5, 1, 2, 3])",
+      "output": "True"
+    },
+    {
+      "input": "array_rotation_detector([1, 2, 3, 4, 5], [5, 1, 2, 3, 4])",
+      "output": "True"
+    },
+    {
+      "input": "array_rotation_detector([1, 2, 3], [3, 2, 1])",
+      "output": "False"
+    },
+    {
+      "input": "array_rotation_detector([1, 2], [1, 2, 3])",
+      "output": "False"
+    },
+    {
+      "input": "array_rotation_detector([], [])",
+      "output": "True"
+    }
+  ],
+  "forbidden": [
+    "collections.deque.rotate()"
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "id": 4,
+  "level": 2,
+  "difficulty": "medium",
+  "name": "py_merge_sorted_lists",
+  "file": "py_merge_sorted_lists.py",
+  "description": {
+    "en": "Write a function that merges multiple sorted lists into one sorted list while maintaining the sort order efficiently.\n\nThe function should:\n- Take a list of sorted integer lists as input\n- Return a single merged list in ascending order\n- Preserve all duplicate elements in the final result\n- Handle empty lists and empty input gracefully\n- Maintain optimal efficiency for large inputs\n\nRules:\n- All input lists are guaranteed to be sorted in ascending order\n- Empty lists should be ignored during merging\n- Return empty list if no valid input is provided\n- Preserve duplicates across different lists\n- Handle negative numbers correctly\n\nEdge cases to handle:\n- Empty input list: return empty list\n- Lists containing only empty lists: return empty list\n- Single list input: return copy of that list\n- All duplicate elements: preserve all instances\n- Negative numbers: handle correctly in sort order",
+    "de": "Schreibe eine Funktion, die mehrere sortierte Listen effizient zu einer einzigen aufsteigend sortierten Liste zusammenführt.\n\nDie Funktion soll:\n- Eine Liste von sortierten Integer-Listen entgegennehmen\n- Eine einzelne zusammengeführte Liste in aufsteigender Reihenfolge zurückgeben\n- Alle doppelten Elemente im Endergebnis beibehalten\n- Leere Listen und leere Eingaben sauber behandeln\n- Optimale Effizienz bei großen Eingabemengen aufweisen",
+    "fr": "Écris une fonction qui fusionne plusieurs listes triées en une seule liste triée de manière efficace.\n\nLa fonction doit :\n- Prendre en entrée une liste de listes d'entiers triées\n- Renvoyer une seule liste fusionnée par ordre croissant\n- Conserver tous les doublons dans le résultat final\n- Gérer correctement les listes vides et les entrées vides\n- Maintenir une efficacité optimale pour les grands volumes de données",
+    "es": "Escribe una función que fusione múltiples listas ordenadas en una sola lista ordenada de forma eficiente.\n\nLa función debe:\n- Tomar como entrada una lista de listas de enteros ordenadas\n- Devolver una única lista fusionada en orden ascendente\n- Conservar todos los elementos duplicados en el resultado final\n- Manejar listas vacías y entradas vacías de forma adecuada\n- Mantener una eficiencia óptima para entradas grandes",
+    "it": "Scrivi una funzione che unisca più liste ordinate in una sola lista ordinata in modo efficiente.\n\nLa funzione deve:\n- Ricevere in input una lista di liste di interi ordinate\n- Restituire un'unica lista unita in ordine crescente\n- Mantenere tutti gli elementi duplicati nel risultato finale\n- Gestire correttamente le liste vuote e gli input vuoti\n- Mantenere un'efficienza ottimale per grandi volumi di dati",
+    "ru": "Вам дан список отсортированных подсписков целых чисел в произвольном порядке.\nОбъедините все подсписки в один отсортированный по возрастанию список и верните его.\n\nОграничения:\n- Внешний список может быть пустым -> вернуть []\n- Могут существовать пустые подсписки, которые следует игнорировать.\n- Значения могут повторяться (сохраняйте дубликаты).\n- Каждый подсписок уже отсортирован по отдельности.",
+    "tr": "Birden çok sıralı listeyi sıralama düzenini verimli şekilde koruyarak tek bir sıralı listede birleştiren bir fonksiyon yazın.\n\nFonksiyon şunları yapmalıdır:\n- Sıralı tamsayı listelerinden oluşan bir listeyi girdi olarak almalıdır\n- Artan düzende tek bir birleştirilmiş liste döndürmelidir\n- Sonuçta tüm yinelenen elemanları korumalıdır\n- Boş listeleri ve boş girdileri sorunsuz şekilde işlemelidir\n- Büyük girdiler için optimum verimlilik sağlamalıdır",
+    "zh": "编写一个函数，高效地将多个已排序的列表合并为一个保持升序排序的列表。\n\n该函数应该：\n- 接收已排序的整数列表组成的列表作为输入\n- 返回一个按升序排列的合并后列表\n- 在最终结果中保留所有重复元素\n- 妥善处理空列表和空输入\n- 对大规模输入保持最优的处理效率",
+    "ar": "اكتب دالة تدمج قوائم متعددة مرتبة في قائمة واحدة مرتبة بكفاءة عالية.\n\nيجب على الدالة:\n- أخذ قائمة من قوائم الأعداد الصحيحة المرتبة كمدخل\n- إرجاع قائمة مدمجة واحدة بترتيب تصاعدي\n- الحفاظ على جميع العناصر المكررة في النتيجة النهائية\n- التعامل بسلاسة مع القوائم الفارغة والمدخلات الفارغة\n- الحفاظ على الكفاءة المثالية للمدخلات الكبيرة"
+  },
+  "signature": "def merge_sorted_lists(lists: list[list[int]]) -> list[int]:",
+  "examples": [
+    {
+      "input": "merge_sorted_lists([[1, 3, 5], [2, 4, 6]])",
+      "output": "[1, 2, 3, 4, 5, 6]"
+    },
+    {
+      "input": "merge_sorted_lists([[1, 5, 9], [2, 3, 8], [4, 6, 7]])",
+      "output": "[1, 2, 3, 4, 5, 6, 7, 8, 9]"
+    },
+    {
+      "input": "merge_sorted_lists([[5], [1, 3], [2, 4]])",
+      "output": "[1, 2, 3, 4, 5]"
+    },
+    {
+      "input": "merge_sorted_lists([[1, 1, 2], [2, 3, 3]])",
+      "output": "[1, 1, 2, 2, 3, 3]"
+    },
+    {
+      "input": "merge_sorted_lists([[], [1, 2, 3]])",
+      "output": "[1, 2, 3]"
+    },
+    {
+      "input": "merge_sorted_lists([[]])",
+      "output": "[]"
+    },
+    {
+      "input": "merge_sorted_lists([[-5, -1, 0], [-3, 2, 4]])",
+      "output": "[-5, -3, -1, 0, 2, 4]"
+    },
+    {
+      "input": "merge_sorted_lists([[10], [10], [10]])",
+      "output": "[10, 10, 10]"
+    }
+  ],
+  "forbidden": [
+    "sorted()",
+    ".sort()",
+    "heapq.merge()"
+  ]
+}

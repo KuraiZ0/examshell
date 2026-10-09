@@ -1,0 +1,54 @@
+{
+  "id": 7,
+  "level": 3,
+  "difficulty": "medium",
+  "name": "py_number_base_converter",
+  "file": "py_number_base_converter.py",
+  "description": {
+    "en": "Write a function that converts a number from one base to another.\nSupport bases from 2 to 36 inclusive.\nUse digits 0-9 and letters A-Z for values 10-35.\nReturn \"ERROR\" for invalid inputs.",
+    "de": "Schreibe eine Funktion, die eine Zahl von einer Basis in eine andere konvertiert.\nUnterstütze Basen von 2 bis 36 einschließlich, mit Ziffern 0-9 und Buchstaben A-Z für die Werte 10-35. Gib bei ungültigen Eingaben (Basis, Ziffern) \"ERROR\" zurück.",
+    "fr": "Écris une fonction qui convertit un nombre d'une base vers une autre.\nPrends en charge les bases de 2 à 36 inclus, avec les chiffres 0-9 et les lettres A-Z pour les valeurs 10-35. Renvoie \"ERROR\" pour les entrées invalides (base, chiffres).",
+    "es": "Escribe una función que convierta un número de una base a otra.\nAdmite bases de 2 a 36 inclusive, usando dígitos 0-9 y letras A-Z para los valores 10-35. Devuelve \"ERROR\" si la entrada no es válida (base, dígitos).",
+    "it": "Scrivi una funzione che converta un numero da una base a un'altra.\nSupporta basi da 2 a 36 inclusive, usando cifre 0-9 e lettere A-Z per i valori 10-35. Restituisci \"ERROR\" per input non validi (base, cifre).",
+    "ru": "Напишите функцию, которая переводит число из одной системы счисления в другую. Поддерживаются основания систем счисления от 2 до 36 включительно. Используйте цифры 0-9 и буквы A-Z для представления значений от 10 до 35. Возвращайте \"ERROR\" при недопустимых входных данных.",
+    "tr": "Bir sayıyı bir tabandan diğerine dönüştüren bir fonksiyon yazın.\n2'den 36'ya kadar olan tabanları destekleyin.\n10-35 arasındaki değerler için 0-9 rakamlarını ve A-Z harflerini kullanın.\nGeçersiz girdiler için \"ERROR\" döndürün.",
+    "zh": "编写一个函数，将数字从一种进制转换为另一种进制。\n支持从 2 到 36（含）的进制基数。\n对值 10-35 使用数字 0-9 和字母 A-Z。\n对于无效输入返回 \"ERROR\"。",
+    "ar": "اكتب دالة تقوم بتحويل رقم من نظام عد إلى نظام عد آخر.\nتدعم الدالة أنظمة العد من 2 إلى 36 ضمناً.\nاستخدم الأرقام 0-9 والحروف A-Z للقيم من 10 إلى 35.\nأرجع \"ERROR\" في حال كانت المدخلات غير صالحة."
+  },
+  "signature": "def number_base_converter(number: str, from_base: int, to_base: int) -> str:",
+  "examples": [
+    {
+      "input": "number_base_converter(\"1010\", 2, 10)",
+      "output": "\"10\""
+    },
+    {
+      "input": "number_base_converter(\"FF\", 16, 10)",
+      "output": "\"255\""
+    },
+    {
+      "input": "number_base_converter(\"255\", 10, 16)",
+      "output": "\"FF\""
+    },
+    {
+      "input": "number_base_converter(\"123\", 10, 2)",
+      "output": "\"1111011\""
+    },
+    {
+      "input": "number_base_converter(\"Z\", 36, 10)",
+      "output": "\"35\""
+    },
+    {
+      "input": "number_base_converter(\"35\", 10, 36)",
+      "output": "\"Z\""
+    },
+    {
+      "input": "number_base_converter(\"123\", 1, 10)",
+      "output": "\"ERROR\""
+    },
+    {
+      "input": "number_base_converter(\"G\", 16, 10)",
+      "output": "\"ERROR\""
+    }
+  ],
+  "forbidden": []
+}

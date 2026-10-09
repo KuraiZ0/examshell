@@ -1,0 +1,44 @@
+{
+  "id": 6,
+  "level": 3,
+  "difficulty": "hard",
+  "name": "py_package_dependency_resolver",
+  "file": "py_package_dependency_resolver.py",
+  "description": {
+    "en": "Write a function that determines a valid package installation order by resolving dependencies. Use topological sorting to ensure dependencies are installed before the packages that require them.\n\nThe function should:\n- Take a dictionary where keys are package names and values are lists of dependencies\n- Return packages in installation order (dependencies first)\n- Return empty list if no valid order exists (circular dependencies)\n- Handle empty input and isolated dependency chains\n- Ignore references to packages not in the input dictionary\n\nAlgorithm requirements:\n- Use topological sorting (e.g., Kahn's algorithm)\n- Process packages with no remaining dependencies first\n- Ensure deterministic output when multiple valid orders exist\n\nEdge cases to handle:\n- Empty input: return empty list\n- Packages with no dependencies: include in output first\n- Multiple independent chains: process all chains\n- Circular dependencies: return empty list\n- Non-existent dependencies: ignore missing packages\n- Self-dependencies: return empty list\n\nNotes:\n- For deterministic output, process packages alphabetically when choices exist\n- A package cannot be installed until all its dependencies are installed\n- If any circular dependency exists, no valid installation order is possible",
+    "de": "Schreibe eine Funktion, die eine gültige Installationsreihenfolge für Softwarepakete durch Auflösung von Abhängigkeiten ermittelt. Verwende topologisches Sortieren, um sicherzustellen, dass Abhängigkeiten vor den abhängigen Paketen installiert werden.\n\nDie Funktion soll:\n- Ein Dictionary entgegennehmen, dessen Schlüssel Paketnamen und Werte Listen von Abhängigkeiten sind\n- Pakete in Installationsreihenfolge (Abhängigkeiten zuerst) zurückgeben\n- Eine leere Liste zurückgeben, falls keine gültige Reihenfolge existiert (zyklische Abhängigkeiten)\n- Leere Eingaben und isolierte Abhängigkeitsketten behandeln\n- Referenzen auf Pakete ignorieren, die nicht im Eingabe-Dictionary vorhanden sind",
+    "fr": "Écris une fonction qui détermine un ordre d'installation valide des paquets en résolvant les dépendances. Utilise le tri topologique pour t'assurer que les dépendances sont installées avant les paquets qui les requièrent.\n\nLa fonction doit :\n- Prendre un dictionnaire dont les clés sont les noms de paquets et les valeurs des listes de dépendances\n- Renvoyer les paquets dans l'ordre d'installation (les dépendances en premier)\n- Renvoyer une liste vide si aucun ordre valide n'existe (dépendances circulaires)\n- Gérer les entrées vides et les chaînes de dépendances isolées\n- Ignorer les références à des paquets absents du dictionnaire d'entrée",
+    "es": "Escribe una función que determine un orden de instalación de paquetes válido resolviendo dependencias. Usa ordenamiento topológico para garantizar que las dependencias se instalen antes de los paquetes que las requieren.\n\nLa función debe:\n- Tomar un diccionario donde las claves son nombres de paquetes y los valores son listas de dependencias\n- Devolver los paquetes en orden de instalación (dependencias primero)\n- Devolver una lista vacía si no existe un orden válido (dependencias circulares)\n- Manejar entradas vacías y cadenas de dependencias aisladas\n- Ignorar referencias a paquetes que no están en el diccionario de entrada",
+    "it": "Scrivi una funzione che determini un ordine di installazione valido dei pacchetti risolvendo le dipendenze. Usa l'ordinamento topologico per garantire che le dipendenze siano installate prima dei pacchetti che le richiedono.\n\nLa funzione deve:\n- Ricevere un dizionario in cui le chiavi sono i nomi dei pacchetti e i valori sono liste di dipendenze\n- Restituire i pacchetti nell'ordine di installazione (prima le dipendenze)\n- Restituire una lista vuota se non esiste un ordine valido (dipendenze circolari)\n- Gestire input vuoti e catene di dipendenze isolate\n- Ignorare i riferimenti a pacchetti non presenti nel dizionario di input",
+    "ru": "Напишите функцию, которая определяет валидный порядок установки пакетов путем разрешения зависимостей. Используйте топологическую сортировку, чтобы зависимости устанавливались перед пакетами, которые их требуют.\n\nФункция должна:\n- Принимать словарь, где ключи — названия пакетов, а значения — списки их зависимостей.\n- Возвращать пакеты в порядке установки (зависимости первыми).\n- Возвращать пустой список ([]), если валидного порядка не существует (например, при циклических или авто-зависимостях).\n- Корректно обрабатывать пустой ввод и изолированные цепочки зависимостей.\n- Игнорировать ссылки на пакеты, которых нет среди ключей входного словаря.\n- Гарантировать, что пакет не может быть установлен, пока не установлены все его зависимости.\n\nДетали алгоритма и крайние случаи:\n- Топологическая сортировка: Используйте алгоритм топологической сортировки (например, алгоритм Кана).\n- Приоритет зависимостей: Сначала обрабатывайте пакеты, у которых больше не осталось неразрешенных зависимостей.\n- Детерминированный вывод: Если одновременно могут быть обработаны несколько пакетов (есть выбор), обрабатывайте их в алфавитном порядке для обеспечения детерминированности.\n- Пустой ввод: Возвращайте пустой список.\n- Несколько независимых цепочек: Обрабатывайте все цепочки, соблюдая алфавитный порядок.\n- Отсутствующие зависимости: Игнорируйте отсутствующие пакеты (относитесь к ним так, будто их нет в списке требований).",
+    "tr": "Bağımlılıkları çözerek geçerli bir paket kurulum sırası belirleyen bir fonksiyon yazın. Bağımlılıkların, onları gerektiren paketlerden önce kurulmasını sağlamak için topolojik sıralama kullanın.\n\nFonksiyon şunları yapmalıdır:\n- Anahtarların paket adları ve değerlerin bağımlılık listeleri olduğu bir sözlük almalıdır\n- Paketleri kurulum sırasında döndürmelidir (önce bağımlılıklar)\n- Geçerli bir sıra yoksa boş liste döndürmelidir (döngüsel bağımlılıklar)\n- Boş girdileri ve izole bağımlılık zincirlerini işlemelidir\n- Girdi sözlüğünde bulunmayan paket referanslarını yoksaymalıdır",
+    "zh": "编写一个函数，通过解析依赖关系来确定有效的软件包安装顺序。使用拓扑排序确保依赖项先于需要它们的软件包安装。\n\n该函数应该：\n- 接收一个字典，其中键是包名称，值是依赖项列表\n- 按安装顺序返回包（先安装依赖项）\n- 如果不存在有效顺序（存在循环依赖），则返回空列表\n- 处理空输入和孤立的依赖链\n- 忽略输入字典中未包含的包引用",
+    "ar": "اكتب دالة تحدد ترتيباً صحيحاً لتثبيت الحزم البرمجية عن طريق حل التبعيات. استخدم الترتيب الطوبولوجي لضمان تثبيت التبعيات قبل الحزم التي تتطلبها.\n\nيجب على الدالة:\n- أخذ قاموس مفاتيحه أسماء الحزم وقيمه قوائم التبعيات\n- إرجاع الحزم بترتيب التثبيت (التبعيات أولاً)\n- إرجاع قائمة فارغة إذا لم يكن هناك ترتيب صالح (تبعيات دائرية)\n- التعامل مع المدخلات الفارغة وسلاسل التبعيات المنعزلة\n- تجاهل الإشارات إلى الحزم غير الموجودة في القاموس المدخل"
+  },
+  "signature": "def package_dependency_resolver(packages: dict[str, list[str]]) -> list[str]:",
+  "examples": [
+    {
+      "input": "package_dependency_resolver({\"app\": [\"database\"], \"database\": [\"driver\"], \"driver\": []})",
+      "output": "[\"driver\", \"database\", \"app\"]"
+    },
+    {
+      "input": "package_dependency_resolver({\"A\": [], \"B\": [\"A\"], \"C\": [\"A\", \"B\"]})",
+      "output": "[\"A\", \"B\", \"C\"]"
+    },
+    {
+      "input": "package_dependency_resolver({})",
+      "output": "[]"
+    },
+    {
+      "input": "package_dependency_resolver({\"X\": [\"Y\"], \"Y\": [\"X\"]})",
+      "output": "[]"
+    },
+    {
+      "input": "package_dependency_resolver({\"web\": [], \"api\": [], \"frontend\": [\"web\"], \"backend\": [\"api\"]})",
+      "output": "[\"api\", \"web\", \"backend\", \"frontend\"]"
+    }
+  ],
+  "forbidden": [
+    "graphlib.TopologicalSorter"
+  ]
+}

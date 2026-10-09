@@ -1,0 +1,54 @@
+{
+  "id": 11,
+  "level": 4,
+  "difficulty": "medium",
+  "name": "py_string_permutation_checker",
+  "file": "py_string_permutation_checker.py",
+  "description": {
+    "en": "Write a function that determines if two strings are permutations of each other.\nCase sensitive. Whitespace and punctuation count as regular characters.\nEmpty strings are permutations of each other.",
+    "de": "Schreibe eine Funktion, die feststellt, ob zwei Strings Permutationen voneinander sind.\nZwei Strings sind Permutationen, wenn sie dieselben Zeichen mit denselben Häufigkeiten enthalten.\n\nDie Funktion soll:\n- Prüfen, ob beide Strings genau dieselben Zeichen enthalten\n- Zeichenhäufigkeiten zählen (groß-/kleinschreibungssensitiv)\n- True zurückgeben, wenn es Permutationen sind, sonst False\n- Leere Strings behandeln (zwei leere Strings sind Permutationen)\n- Leerzeichen und Satzzeichen wie normale Zeichen behandeln",
+    "fr": "Écris une fonction qui détermine si deux chaînes sont des permutations l’une de l’autre.\nDeux chaînes sont des permutations si elles contiennent les mêmes caractères avec les mêmes fréquences.\n\nLa fonction doit :\n- Vérifier que les deux chaînes contiennent exactement les mêmes caractères\n- Compter les fréquences (sensible à la casse)\n- Retourner True si ce sont des permutations, sinon False\n- Gérer les chaînes vides (deux chaînes vides sont des permutations)\n- Traiter espaces et ponctuation comme des caractères normaux",
+    "es": "Escribe una función que determine si dos cadenas son permutaciones entre sí.\nDos cadenas son permutaciones si contienen los mismos caracteres con las mismas frecuencias.\n\nLa función debe:\n- Comprobar que ambas cadenas tienen exactamente los mismos caracteres\n- Contar frecuencias (distingue mayúsculas y minúsculas)\n- Devolver True si son permutaciones, False en caso contrario\n- Manejar cadenas vacías (dos vacías son permutación)\n- Tratar espacios y puntuación como caracteres normales",
+    "it": "Scrivi una funzione che determini se due stringhe sono permutazioni l’una dell’altra.\nDue stringhe sono permutazioni se contengono gli stessi caratteri con le stesse frequenze.\n\nLa funzione deve:\n- Verificare che entrambe le stringhe contengano esattamente gli stessi caratteri\n- Contare le frequenze (case-sensitive)\n- Restituire True se sono permutazioni, altrimenti False\n- Gestire stringhe vuote (due vuote sono permutazioni)\n- Considerare spazi e punteggiatura come caratteri normali",
+    "ru": "Напишите функцию, которая определяет, являются ли две строки перестановками (анаграммами) друг друга. Регистр символов имеет значение. Пробелы и знаки препинания считаются обычными символами. Две пустые строки считаются перестановками друг друга.",
+    "tr": "İki dizenin birbirinin permütasyonu olup olmadığını belirleyen bir fonksiyon yazın.\nBüyük/küçük harfe duyarlıdır. Boşluklar ve noktalama işaretleri normal karakter olarak sayılır.\nBoş dizeler birbirinin permütasyonudur.",
+    "zh": "编写一个函数，判断两个字符串是否互为排列（Permutations）。\n区分大小写。空格和标点符号视作普通字符。\n空字符串互为排列。",
+    "ar": "اكتب دالة تحدد ما إذا كانت سلسلتان نصيتان تباديل (Permutations) لبعضهما البعض.\nالدالة حساسة لحالة الأحرف. تُحتسب المسافات وعلامات الترقيم كأحرف عادية.\nالسلاسل الفارغة تعتبر تباديل لبعضها البعض."
+  },
+  "signature": "def string_permutation_checker(s1: str, s2: str) -> bool:",
+  "examples": [
+    {
+      "input": "string_permutation_checker(\"abc\", \"bca\")",
+      "output": "True"
+    },
+    {
+      "input": "string_permutation_checker(\"abc\", \"def\")",
+      "output": "False"
+    },
+    {
+      "input": "string_permutation_checker(\"listen\", \"silent\")",
+      "output": "True"
+    },
+    {
+      "input": "string_permutation_checker(\"hello\", \"bello\")",
+      "output": "False"
+    },
+    {
+      "input": "string_permutation_checker(\"\", \"\")",
+      "output": "True"
+    },
+    {
+      "input": "string_permutation_checker(\"a\", \"\")",
+      "output": "False"
+    },
+    {
+      "input": "string_permutation_checker(\"Abc\", \"abc\")",
+      "output": "False"
+    },
+    {
+      "input": "string_permutation_checker(\"a gentleman\",\"elegant man\")",
+      "output": "True"
+    }
+  ],
+  "forbidden": []
+}

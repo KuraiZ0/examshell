@@ -1,0 +1,42 @@
+{
+  "id": 6,
+  "level": 3,
+  "difficulty": "medium",
+  "name": "py_inter",
+  "file": "py_inter.py",
+  "description": {
+    "en": "Write a function that returns a string with the characters that appear\nin both strings, without repetitions. Characters are added in the order\nthey appear in the first string.",
+    "de": "Schreibe eine Funktion, die eine Zeichenkette mit den Zeichen zurückgibt, die in beiden Zeichenketten vorkommen, ohne Wiederholungen. Die Zeichen werden in der Reihenfolge hinzugefügt, in der sie in der ersten Zeichenkette erscheinen.",
+    "fr": "Écris une fonction qui renvoie une chaîne contenant les caractères qui apparaissent dans les deux chaînes, sans répétition. Les caractères sont ajoutés dans l'ordre où ils apparaissent dans la première chaîne.",
+    "es": "Escribe una función que devuelva una cadena con los caracteres que aparecen en ambas cadenas, sin repeticiones. Los caracteres se añaden en el orden en que aparecen en la primera cadena.",
+    "it": "Scrivi una funzione che restituisca una stringa con i caratteri che appaiono in entrambe le stringhe, senza ripetizioni. I caratteri vengono aggiunti nell'ordine in cui appaiono nella prima stringa.",
+    "ru": "Напишите функцию, которая возвращает строку, содержащую символы, встречающиеся в обеих строках, без повторений. Символы должны быть упорядочены по их первому появлению в первой строке.",
+    "tr": "Her iki dizede de bulunan karakterleri tekrarsız olarak içeren bir dize döndüren bir fonksiyon yazın. Karakterler ilk dizede görünme sıralarına göre eklenir.",
+    "zh": "编写一个函数，返回一个包含同时出现在两个字符串中字符的字符串，且不包含重复字符。字符按它们在第一个字符串中出现的顺序添加。",
+    "ar": "اكتب دالة ترجع سلسلة نصية تحتوي على الأحرف المشتركة بين السلسلتين، دون أي تكرار. تُضاف الأحرف بنفس ترتيب ظهورها في السلسلة الأولى."
+  },
+  "signature": "def inter(s1: str, s2: str) -> str:",
+  "examples": [
+    {
+      "input": "inter(\"hello\", \"world\")",
+      "output": "\"lo\""
+    },
+    {
+      "input": "inter(\"banana\", \"band\")",
+      "output": "\"ban\""
+    },
+    {
+      "input": "inter(\"abcabc\", \"bc\")",
+      "output": "\"bc\""
+    },
+    {
+      "input": "inter(\"abc\", \"xyz\")",
+      "output": "\"\""
+    },
+    {
+      "input": "inter(\"\", \"abc\")",
+      "output": "\"\""
+    }
+  ],
+  "forbidden": []
+}

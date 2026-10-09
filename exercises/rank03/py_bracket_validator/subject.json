@@ -1,0 +1,54 @@
+{
+  "id": 1,
+  "level": 1,
+  "difficulty": "easy",
+  "name": "py_bracket_validator",
+  "file": "py_bracket_validator.py",
+  "description": {
+    "en": "Write a function that checks if the brackets in a string are valid.\n\nA string is valid if every opening bracket has a matching closing bracket\nin the correct order.\n\nAllowed brackets: (), [], {}",
+    "de": "Schreibe eine Funktion, die prüft, ob Klammern in einem String korrekt gepaart und geschachtelt sind.\nUnterstütze drei Arten: (), [], {}.\n\nDie Funktion soll:\n- True zurückgeben, wenn alle Klammern korrekt gepaart sind\n- True für Strings ohne Klammern zurückgeben\n- False bei nicht passenden oder falsch geschachtelten Klammern zurückgeben\n- Zeichen außerhalb von Klammern ignorieren",
+    "fr": "Écris une fonction qui vérifie si les parenthèses d’une chaîne sont correctement appariées et imbriquées.\nPrends en charge trois types : (), [], {}.\n\nLa fonction doit :\n- Retourner True si toutes les parenthèses sont correctement appariées\n- Retourner True pour les chaînes sans aucune parenthèse\n- Retourner False si elles ne correspondent pas ou sont mal imbriquées\n- Ignorer les caractères qui ne sont pas des parenthèses",
+    "es": "Escribe una función que compruebe si los paréntesis de una cadena están bien emparejados y anidados.\nAdmite tres tipos: (), [], {}.\n\nLa función debe:\n- Devolver True si todos los paréntesis están bien emparejados\n- Devolver True si la cadena no tiene paréntesis\n- Devolver False si faltan pares o el anidamiento es incorrecto\n- Ignorar caracteres que no sean paréntesis",
+    "it": "Scrivi una funzione che verifichi se le parentesi in una stringa sono accoppiate e annidate correttamente.\nSupporta tre tipi: (), [], {}.\n\nLa funzione deve:\n- Restituire True se tutte le parentesi sono corrette\n- Restituire True per stringhe senza parentesi\n- Restituire False se mancano coppie o l’annidamento è errato\n- Ignorare i caratteri che non sono parentesi",
+    "ru": "Напишите функцию, которая проверяет, корректно ли расставлены скобки в строке.\n\nСтрока считается правильной, если для каждой открывающей скобки есть соответствующая закрывающая скобка в правильном порядке.\n\nРазрешенные типы скобок: (), [], {}",
+    "tr": "Bir dizedeki parantezlerin geçerli olup olmadığını kontrol eden bir fonksiyon yazın.\n\nHer açılış parantezinin doğru sırada eşleşen bir kapanış parantezi varsa dize geçerlidir.\n\nİzin verilen parantezler: (), [], {}",
+    "zh": "编写一个函数，检查字符串中的括号是否有效。\n\n如果每个开括号都有按正确顺序匹配的闭括号，则该字符串有效。\n\n允许的括号类型：()、[]、{}",
+    "ar": "اكتب دالة تتحقق مما إذا كانت الأقواس في السلسلة النصية صحيحة ومتوازنة.\n\nتعتبر السلسلة صحيحة إذا كان لكل قوس فتح قوس إغلاق مطابق له بالترتيب السليم.\n\nالأقواس المسموح بها: ()، []، {}"
+  },
+  "signature": "def bracket_validator(s: str) -> bool:",
+  "examples": [
+    {
+      "input": "bracket_validator(\"()\")",
+      "output": "True"
+    },
+    {
+      "input": "bracket_validator(\"()[]{}\")",
+      "output": "True"
+    },
+    {
+      "input": "bracket_validator(\"(]\")",
+      "output": "False"
+    },
+    {
+      "input": "bracket_validator(\"([)]\")",
+      "output": "False"
+    },
+    {
+      "input": "bracket_validator(\"{[]}\")",
+      "output": "True"
+    },
+    {
+      "input": "bracket_validator(\"hello(world)\")",
+      "output": "True"
+    },
+    {
+      "input": "bracket_validator(\"((())\")",
+      "output": "False"
+    },
+    {
+      "input": "bracket_validator(\"\")",
+      "output": "True"
+    }
+  ],
+  "forbidden": []
+}

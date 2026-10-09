@@ -1,0 +1,50 @@
+{
+  "id": 7,
+  "level": 4,
+  "difficulty": "hard",
+  "name": "py_sliding_window_maximum",
+  "file": "py_sliding_window_maximum.py",
+  "description": {
+    "en": "Write a function that finds the maximum element in each sliding window of size k in an array. Return a list of maximums for each window position.\n\nThe function should:\n- Slide a window of size k through the array\n- Find the maximum element in each window position\n- Return a list of maximum values\n- Handle edge cases (empty array, k <= 0, k > array length)\n- Return empty list for invalid inputs",
+    "de": "Schreibe eine Funktion, die das maximale Element in jedem gleitenden Fenster der Größe k in einem Array ermittelt. Gibt eine Liste der Maxima für jede Fensterposition zurück.\n\nDie Funktion soll:\n- Ein Fenster der Größe k über das Array verschieben\n- Das maximale Element in jeder Fensterposition finden\n- Eine Liste von Maximalwerten zurückgeben\n- Randfälle behandeln (leeres Array, k <= 0, k > Array-Länge)\n- Eine leere Liste bei ungültigen Eingaben zurückgeben",
+    "fr": "Écris une fonction qui trouve l'élément maximal dans chaque fenêtre glissante de taille k dans un tableau. Renvoyez une liste des maximums pour chaque position de la fenêtre.\n\nLa fonction doit :\n- Faire glisser une fenêtre de taille k à travers le tableau\n- Trouver l'élément maximal dans chaque position de la fenêtre\n- Renvoyer une liste des valeurs maximales\n- Gérer les cas limites (tableau vide, k <= 0, k > longueur du tableau)\n- Renvoyer une liste vide pour les entrées invalides",
+    "es": "Escribe una función que encuentre el elemento máximo en cada ventana deslizante de tamaño k en un arreglo. Devuelve una lista de los máximos para cada posición de ventana.\n\nLa función debe:\n- Deslizar una ventana de tamaño k a través del arreglo\n- Encontrar el elemento máximo en cada posición de la ventana\n- Devolver una lista de valores máximos\n- Manejar casos límite (arreglo vacío, k <= 0, k > longitud del arreglo)\n- Devolver una lista vacía para entradas no válidas",
+    "it": "Scrivi una funzione che trovi l'elemento massimo in ciascuna finestra scorrevole di dimensione k in un array. Restituisce una lista dei massimi per ciascuna posizione della finestra.\n\nLa funzione deve:\n- Far scorrere una finestra di dimensione k attraverso l'array\n- Trovare l'elemento massimo in ogni posizione della finestra\n- Restituire una lista di valori massimi\n- Gestire i casi limite (array vuoto, k <= 0, k > lunghezza dell'array)\n- Restituire una lista vuota per input non validi",
+    "ru": "Дан список целых чисел nums и целое число k. Представьте «окно» размера k, скользящее слева направо по одной позиции за раз.\n\nДля каждого положения окна найдите максимальное значение внутри него.\nВерните список всех этих максимальных значений в порядке появления окон.\n\nОграничения:\n- 1 <= k <= len(nums) в обычных случаях.\n- Если список nums пуст или k <= 0, верните [].\n- Количество окон (и максимумов) равно: len(nums) - k + 1.",
+    "tr": "Bir dizideki her k boyutundaki kayan penceredeki maksimum elemanı bulan bir fonksiyon yazın. Her pencere konumu için maksimumların listesini döndürün.\n\nFonksiyon şunları yapmalıdır:\n- Dizi boyunca k boyutunda bir pencere kaydırmalıdır\n- Her pencere konumundaki maksimum elemanı bulmalıdır\n- Maksimum değerlerin listesini döndürmelidir\n- Uç durumları işlemelidir (boş dizi, k <= 0, k > dizi uzunluğu)\n- Geçersiz girdiler için boş liste döndürmelidir",
+    "zh": "编写一个函数，找出数组中每个大小为 k 的滑动窗口中的最大元素。返回每个窗口位置的最大值列表。\n\n该函数应该：\n- 在数组中滑动大小为 k 的窗口\n- 找到每个窗口位置的最大元素\n- 返回最大值列表\n- 处理边界情况（空数组、k <= 0、k > 数组长度）\n- 对无效输入返回空列表",
+    "ar": "اكتب دالة تبحث عن العنصر الأكبر في كل نافذة منزلقة بحجم k في مصفوفة. تُرجع قائمة بالقيم القصوى لكل موضع نافذة.\n\nيجب على الدالة:\n- تمرير نافذة بحجم k عبر المصفوفة\n- العثور على العنصر الأكبر في كل موضع للنافذة\n- إرجاع قائمة بالقيم القصوى\n- التعامل مع الحالات الخاصة (مصفوفة فارغة، k <= 0، k > طول المصفوفة)\n- إرجاع قائمة فارغة للمدخلات غير الصالحة"
+  },
+  "signature": "def sliding_window_maximum(nums: list[int], k: int) -> list[int]:",
+  "examples": [
+    {
+      "input": "sliding_window_maximum([1, 3, -1, -3, 5, 3, 6, 7], 3)",
+      "output": "[3, 3, 5, 5, 6, 7]"
+    },
+    {
+      "input": "sliding_window_maximum([1, 2, 3, 4, 5], 2)",
+      "output": "[2, 3, 4, 5]"
+    },
+    {
+      "input": "sliding_window_maximum([5, 4, 3, 2, 1], 1)",
+      "output": "[5, 4, 3, 2, 1]"
+    },
+    {
+      "input": "sliding_window_maximum([1, 2, 3], 3)",
+      "output": "[3]"
+    },
+    {
+      "input": "sliding_window_maximum([1, 2, 3], 4)",
+      "output": "[]"
+    },
+    {
+      "input": "sliding_window_maximum([], 2)",
+      "output": "[]"
+    },
+    {
+      "input": "sliding_window_maximum([1, 2, 3], 0)",
+      "output": "[]"
+    }
+  ],
+  "forbidden": []
+}

@@ -1,0 +1,46 @@
+{
+  "id": 2,
+  "level": 1,
+  "difficulty": "medium",
+  "name": "py_constellation_mapper",
+  "file": "py_constellation_mapper.py",
+  "description": {
+    "en": "Write a function that maps a constellation of stars onto a grid and returns the visual representation as a list of strings.\n\nThe function should:\n- Take a list of star coordinates as tuples (row, col) and grid size as integer\n- Return a list of strings representing the grid\n- Stars are represented by '*' and empty spaces by '.'\n- Grid coordinates start from (0, 0) at top-left\n- Ignore coordinates outside the grid boundaries\n- Handle duplicate coordinates (star appears only once)",
+    "de": "Schreibe eine Funktion, die eine Sternkonstellation auf ein Raster abbildet und das Ergebnis als Liste von Zeichenketten zurückgibt.\n\nDie Funktion soll:\n- Eine Liste von Sternkoordinaten als Tupel (Zeile, Spalte) und die Rastergröße als Ganzzahl entgegennehmen\n- Eine Liste von Zeichenketten zurückgeben, die das Raster darstellen\n- Sterne werden durch '*' und leere Felder durch '.' dargestellt\n- Rasterkoordinaten beginnen bei (0, 0) oben links\n- Koordinaten außerhalb der Rastergrenzen ignorieren\n- Doppelte Koordinaten behandeln (jeder Stern wird nur einmal platziert)",
+    "fr": "Écris une fonction qui projette une constellation d'étoiles sur une grille et renvoie sa représentation visuelle sous forme de liste de chaînes.\n\nLa fonction doit :\n- Prendre une liste de coordonnées d'étoiles sous forme de tuples (ligne, colonne) et la taille de la grille sous forme d'entier\n- Renvoyer une liste de chaînes représentant la grille\n- Les étoiles sont représentées par '*' et les espaces vides par '.'\n- Les coordonnées de la grille commencent à (0, 0) en haut à gauche\n- Ignorer les coordonnées en dehors des limites de la grille\n- Gérer les doublons de coordonnées (l'étoile n'apparaît qu'une seule fois)",
+    "es": "Escribe una función que proyecte una constelación de estrellas en una cuadrícula y devuelva la representación visual como una lista de cadenas.\n\nLa función debe:\n- Tomar una lista de coordenadas de estrellas como tuplas (fila, columna) y el tamaño de la cuadrícula como entero\n- Devolver una lista de cadenas que represente la cuadrícula\n- Las estrellas se representan con '*' y los espacios vacíos con '.'\n- Las coordenadas de la cuadrícula comienzan en (0, 0) en la esquina superior izquierda\n- Ignorar las coordenadas fuera de los límites de la cuadrícula\n- Manejar coordenadas duplicadas (cada estrella aparece solo una vez)",
+    "it": "Scrivi una funzione che proietti una costellazione di stelle su una griglia e restituisca la rappresentazione visiva come lista di stringhe.\n\nLa funzione deve:\n- Ricevere una lista di coordinate di stelle come tuple (riga, colonna) e la dimensione della griglia come intero\n- Restituire una lista di stringhe che rappresenta la griglia\n- Le stelle sono rappresentate da '*' e gli spazi vuoti da '.'\n- Le coordinate partono da (0, 0) in alto a sinistra\n- Ignorare le coordinate fuori dai limiti della griglia\n- Gestire coordinate duplicate (ogni stella appare una volta sola)",
+    "ru": "В этом упражнении вам нужно реализовать функцию constellation_mapper.\n\nФункция должна:\n- Принимать в качестве параметра список кортежей, каждый из которых состоит из int(строка) и int(колонка).\n- Возвращать список строк (list[str]), представляющий сетку размера size * size, состоящую из символов \".\" и \"*\" на основе координат, переданных в переменной stars.\n- Игнорировать координаты, выходящие за границы сетки.\n- Игнорировать дублирующиеся координаты.",
+    "tr": "Bir yıldız takımyıldızını ızgara üzerine yerleştiren ve görsel temsilini dizeler listesi olarak döndüren bir fonksiyon yazın.\n\nFonksiyon şunları yapmalıdır:\n- Demetler (satır, sütun) halinde yıldız koordinatları listesini ve tamsayı olarak ızgara boyutunu almalıdır\n- Izgarayı temsil eden dizeler listesi döndürmelidir\n- Yıldızlar '*' ve boşluklar '.' ile temsil edilir\n- Izgara koordinatları sol üstte (0, 0) noktasından başlar\n- Izgara sınırları dışındaki koordinatları yoksaymalıdır\n- Yinelenen koordinatları işlemelidir (yıldız yalnızca bir kez görünür)",
+    "zh": "编写一个函数，将星系坐标映射到网格上，并以字符串列表形式返回其可视化网格表示。\n\n该函数应该：\n- 接收星系坐标元组列表 (行, 列) 以及整数表示的网格大小\n- 返回代表网格的字符串列表\n- 星星用 '*' 表示，空格用 '.' 表示\n- 网格坐标从左上角的 (0, 0) 开始\n- 忽略超出网格边界的坐标\n- 处理重复的坐标（每个星星仅出现一次）",
+    "ar": "اكتب دالة ترسم كوكبة من النجوم على شبكة وتُرجع التمثيل المرئي كقائمة من السلاسل النصية.\n\nيجب على الدالة:\n- أخذ قائمة بإحداثيات النجوم كأزواج (صف، عمود) وحجم الشبكة كعدد صحيح\n- إرجاع قائمة سلاسل نصية تمثل الشبكة\n- تمثيل النجوم بالرمز '*' والأماكن الفارغة بالرمز '.'\n- تبدأ إحداثيات الشبكة من (0، 0) في الزاوية العلوية اليسرى\n- تجاهل الإحداثيات الخارجة عن حدود الشبكة\n- التعامل مع الإحداثيات المكررة (يظهر النجم مرة واحدة فقط)"
+  },
+  "signature": "def constellation_mapper(stars: list[tuple[int, int]], dim: int) -> list[str]:",
+  "examples": [
+    {
+      "input": "constellation_mapper([(0, 0), (1, 1), (2, 2)], 3)",
+      "output": "['*..', '.*.', '..*']"
+    },
+    {
+      "input": "constellation_mapper([(1, 1), (0, 1), (2, 1), (1, 0), (1, 2)], 3)",
+      "output": "['.*.', '***', '.*.']"
+    },
+    {
+      "input": "constellation_mapper([], 2)",
+      "output": "['..', '..']"
+    },
+    {
+      "input": "constellation_mapper([(0, 0), (0, 0), (1, 1)], 2)",
+      "output": "['*.', '.*']"
+    },
+    {
+      "input": "constellation_mapper([(0, 0), (5, 5)], 3)",
+      "output": "['*..', '...', '...']"
+    },
+    {
+      "input": "constellation_mapper([(1, 0), (1, 1), (1, 2)], 3)",
+      "output": "['...', '***', '...']"
+    }
+  ],
+  "forbidden": []
+}

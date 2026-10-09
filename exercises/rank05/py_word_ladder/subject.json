@@ -1,0 +1,30 @@
+{
+  "id": 7,
+  "level": 3,
+  "difficulty": "hard",
+  "name": "py_word_ladder",
+  "file": "py_word_ladder.py",
+  "description": {
+    "en": "Write a function that computes the length of the shortest transformation sequence from a `start` word to an `end` word using a dictionary list of allowed words `sentence`.\n\nEach transformation step must change exactly one single character. All intermediate words must exist in `sentence`.\n\nThe function should:\n- Return the total number of words in the shortest ladder (including `start` and `end`).\n- Return 0 if no transformation sequence is possible.",
+    "de": "Schreibe eine Funktion, die die Länge der kürzesten Transformationssequenz von einem Startwort zu einem Zielwort berechnet.\n\n- Gibt die Anzahl der Wörter im kürzesten Pfad zurück.\n- Gibt 0 zurück, wenn keine Transformation möglich ist.",
+    "fr": "Écris une fonction qui calcule la longueur de la séquence de transformation la plus courte d'un mot de départ à un mot de fin.\n\n- Renvoie le nombre de mots dans l'échelle la plus courte.\n- Renvoie 0 si aucune transformation n'est possible.",
+    "es": "Escribe una función que calcule la longitud de la secuencia de transformación más corta de una palabra inicial a una final.\n\n- Devuelve el número de palabras de la escala más corta.\n- Devuelve 0 si no es posible ninguna transformación.",
+    "it": "Scrivi una funzione che calcoli la lunghezza della sequenza di trasformazione più breve da una parola iniziale a una finale.\n\n- Restituisce il numero di parole nella scala più breve.\n- Restituisce 0 se non è possibile alcuna trasformazione.",
+    "ru": "Напишите функцию, которая вычисляет длину кратчайшей последовательности трансформации от начального слова к конечному.\n\n- Возвращает количество слов в кратчайшей цепочке.\n- Возвращает 0, если трансформация невозможна.",
+    "tr": "Başlangıç kelimesinden hedef kelimeye en kısa dönüştürme dizisinin uzunluğunu hesaplayan fonksiyon yazın.\n\n- En kısa merdivendeki kelime sayısını döndürür.\n- Dönüştürme mümkün değilse 0 döndürür.",
+    "zh": "编写一个函数，计算从起始单词到目标单词的最短转换序列长度。\n\n- 返回最短单词接龙中的单词总数。\n- 如果无法转换则返回 0。",
+    "ar": "اكتب دالة تحسب طول أقصر تسلسل تحويل من كلمة البداية إلى كلمة النهاية.\n\n- تُرجع عدد الكلمات في أقصر مسار تحويل.\n- تُرجع 0 إذا لم يكن هناك تحويل ممكن."
+  },
+  "signature": "def word_ladder(start: str, end: str, sentence: list[str]) -> int:",
+  "examples": [
+    {
+      "input": "word_ladder(\"hit\", \"cog\", [\"hot\", \"dot\", \"dog\", \"lot\", \"log\", \"cog\"])",
+      "output": "5"
+    },
+    {
+      "input": "word_ladder(\"hit\", \"cog\", [\"hot\", \"dot\", \"dog\", \"lot\", \"log\"])",
+      "output": "0"
+    }
+  ],
+  "forbidden": []
+}

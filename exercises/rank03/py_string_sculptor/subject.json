@@ -1,0 +1,42 @@
+{
+  "id": 12,
+  "level": 5,
+  "difficulty": "hard",
+  "name": "py_string_sculptor",
+  "file": "py_string_sculptor.py",
+  "description": {
+    "en": "Write a function that transforms a string by alternating the case of\nalphabetic characters only.\nNon-alphabetic characters remain unchanged and are NOT counted in the\nalternation index.\nThe first alphabetic character should be lowercase, the second uppercase, etc.\nSpaces reset the alternation (next alpha after a space is lowercase again).",
+    "de": "Schreibe eine Funktion, die einen String transformiert, indem nur alphabetische Zeichen abwechselnd groß/klein geschrieben werden. Nicht-alphabetische Zeichen bleiben unverändert und zählen nicht für die Abwechslung. Das erste alphabetische Zeichen soll klein, das zweite groß, das dritte klein usw. sein. Leerzeichen setzen die Abwechslung zurück (das nächste alphabetische Zeichen nach einem Leerzeichen wird wieder kleingeschrieben).",
+    "fr": "Écris une fonction qui transforme une chaîne en alternant la casse des seuls caractères alphabétiques. Les autres caractères restent inchangés et ne comptent pas pour l’alternance. Le premier caractère alphabétique doit être en minuscule, le second en majuscule, le troisième en minuscule, etc. Les espaces réinitialisent l’alternance (la lettre suivante après un espace est à nouveau en minuscule).",
+    "es": "Escribe una función que transforme una cadena alternando mayúsculas y minúsculas solo en caracteres alfabéticos. Los demás permanecen igual y no cuentan para la corporación/alternancia. El primer carácter alfabético debe ser minúscula, el segundo mayúscula, el tercero minúscula, y así sucesivamente. Los espacios reinician la alternancia (la siguiente letra después de un espacio vuelve a ser minúscula).",
+    "it": "Scrivi una funzione che trasformi una stringa alternando maiuscole e minuscole solo per i caratteri alfabetici. Gli altri restano invariati e non contano per l’alternanza. Il primo carattere alfabetico deve essere minuscolo, il secondo maiuscolo, il terzo minuscolo, e così via. Gli spazi ripristinano l'alternanza (la lettera successiva dopo uno spazio è di nuovo minuscola).",
+    "ru": "Напишите функцию, которая преобразует строку, чередуя регистр только для букв.\n\nНебуквенные символы остаются неизменными и НЕ учитываются при чередовании.\nПервая буква должна быть строчной (маленькой), вторая — прописной (большой) и т. д.\nПробелы сбрасывают чередование (первая буква после пробела снова становится строчной).",
+    "tr": "Yalnızca alfabetik karakterlerin büyük/küçük harf durumunu değiştirerek bir dizeyi dönüştüren bir fonksiyon yazın.\nAlfabetik olmayan karakterler değişmeden kalır ve değişim indeksinde sayılmaz.\nİlk alfabetik karakter küçük, ikincisi büyük olmalıdır, vb.\nBoşluklar değişimi sıfırlar (bir boşluktan sonraki ilk harf yine küçük harfle başlar).",
+    "zh": "编写一个函数，仅通过交替转换字母字符的大小写来转换字符串。\n非字母字符保持不变，且不计入交替索引。\n第一个字母应为小写，第二个字母为大写，依此类推。\n空格会重置交替（空格后的第一个字母重新从小写开始）。",
+    "ar": "اكتب دالة تقوم بتحويل سلسلة نصية عن طريق التناوب بين حالة الأحرف الهجائية فقط.\nتبقى الأحرف غير الهجائية دون تغيير ولا تُحسب في فهرس التناوب.\nيجب أن يكون الحرف الهجائي الأول صغيراً (Lowercase)، والثاني كبيراً (Uppercase)، وهكذا.\nالمسافات تعيد ضبط التناوب (أي أن أول حرف هجائي بعد المسافة يعود صغيراً مرة أخرى)."
+  },
+  "signature": "def string_sculptor(text: str) -> str:",
+  "examples": [
+    {
+      "input": "string_sculptor(\"hello\")",
+      "output": "\"hElLo\""
+    },
+    {
+      "input": "string_sculptor(\"Hello World\")",
+      "output": "\"hElLo wOrLd\""
+    },
+    {
+      "input": "string_sculptor(\"abc123def\")",
+      "output": "\"aBc123DeF\""
+    },
+    {
+      "input": "string_sculptor(\"Python3.9!\")",
+      "output": "\"pYtHoN3.9!\""
+    },
+    {
+      "input": "string_sculptor(\"\")",
+      "output": "\"\""
+    }
+  ],
+  "forbidden": []
+}

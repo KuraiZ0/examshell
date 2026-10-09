@@ -1,0 +1,50 @@
+{
+  "id": 8,
+  "level": 3,
+  "difficulty": "medium",
+  "name": "py_pattern_tracker",
+  "file": "py_pattern_tracker.py",
+  "description": {
+    "en": "Write a function that counts the number of valid consecutive digit pairs\nin a string. A valid pair consists of two adjacent digits where the second\ndigit is exactly one greater than the first.\nA 9 followed by a 0 is NOT a valid pair.",
+    "de": "Schreibe eine Funktion, die die Anzahl gültiger aufeinanderfolgender Ziffernpaare in einem String zählt. Ein gültiges Paar besteht aus zwei benachbarten Ziffern, bei denen die zweite genau um eins größer ist als die erste. Eine 9 gefolgt von 0 ist KEIN gültiges Paar.",
+    "fr": "Écris une fonction qui compte le nombre de paires de chiffres consécutifs valides dans une chaîne. Une paire valide est formée de deux chiffres adjacents dont le second vaut exactement un de plus que le premier. Un 9 suivi d’un 0 n’est PAS une paire valide.",
+    "es": "Escribe una función que cuente cuántos pares consecutivos de dígitos válidos hay en una cadena. Un par válido son dos dígitos adyacentes donde el segundo es exactamente uno mayor que el primero. Un 9 seguido de 0 NO es un par válido.",
+    "it": "Scrivi una funzione che conti quante coppie consecutive di cifre valide ci sono in una stringa. Una coppia valida è formata da due cifre adiacenti in cui la seconda è esattamente uno più della prima. Un 9 seguito da 0 NON è una coppia valida.",
+    "ru": "Напишите функцию, которая подсчитывает количество правильных пар последовательных цифр в строке. Правильная пара состоит из двух соседних цифр, где вторая цифра ровно на единицу больше первой.\nЦифра 9, за которой следует 0, НЕ является правильной парой.",
+    "tr": "Bir dizedeki geçerli ardışık basamak çiftlerinin sayısını sayan bir fonksiyon yazın. Geçerli bir çift, ikinci basamağın birinciden tam olarak bir büyük olduğu iki bitişik basamaktan oluşur.\n0'ın takip ettiği bir 9 geçerli bir çift DEĞİLDİR.",
+    "zh": "编写一个函数，统计字符串中有效连续数字对的数量。有效数字对由两个相邻的数字组成，其中第二个数字恰好比第一个数字大 1。\n9 后面跟着 0 不是有效数字对。",
+    "ar": "اكتب دالة تحسب عدد أزواج الأرقام المتتالية الصالحة في سلسلة نصية. يتكون الزوج الصالح من رقمين متجاورين حيث يكون الرقم الثاني أكبر من الأول بواحد تماماً.\nالرقم 9 متبوعاً بـ 0 لا يعتبر زوجاً صالحاً."
+  },
+  "signature": "def pattern_tracker(text: str) -> int:",
+  "examples": [
+    {
+      "input": "pattern_tracker(\"123\")",
+      "output": "2"
+    },
+    {
+      "input": "pattern_tracker(\"12a34\")",
+      "output": "2"
+    },
+    {
+      "input": "pattern_tracker(\"987654321\")",
+      "output": "0"
+    },
+    {
+      "input": "pattern_tracker(\"01234567\")",
+      "output": "7"
+    },
+    {
+      "input": "pattern_tracker(\"abc\")",
+      "output": "0"
+    },
+    {
+      "input": "pattern_tracker(\"1a2b3c4\")",
+      "output": "0"
+    },
+    {
+      "input": "pattern_tracker(\"112233\")",
+      "output": "2"
+    }
+  ],
+  "forbidden": []
+}

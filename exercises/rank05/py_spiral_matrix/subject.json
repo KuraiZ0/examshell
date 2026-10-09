@@ -1,0 +1,30 @@
+{
+  "id": 2,
+  "level": 1,
+  "difficulty": "medium",
+  "name": "py_spiral_matrix",
+  "file": "py_spiral_matrix.py",
+  "description": {
+    "en": "Write a function that generates an `n x n` 2D matrix filled with numbers from 1 to `n^2` in clockwise spiral order.\n\nThe spiral starts at the top-left cell (0, 0) moving right, then down, then left, then up, continuing inwards.",
+    "de": "Schreibe eine Funktion, die eine `n x n` 2D-Matrix generiert, die im Uhrzeigersinn spiralförmig mit Zahlen von 1 bis `n^2` gefüllt ist.\n\nDie Spirale beginnt in der oberen linken Zelle (0, 0) und verläuft nach rechts, unten, links und oben nach innen.",
+    "fr": "Écris une fonction qui génère une matrice 2D `n x n` remplie de nombres de 1 à `n^2` dans l'ordre d'une spirale dans le sens des aiguilles d'une montre.\n\nLa spirale commence dans la case en haut à gauche (0, 0) vers la droite, puis vers le bas, la gauche et le haut.",
+    "es": "Escribe una función que genere una matriz 2D de `n x n` rellena con números del 1 al `n^2` en orden espiral en el sentido de las agujas del reloj.\n\nLa espiral comienza en la casilla superior izquierda (0, 0) moviéndose a la derecha, abajo, izquierda y arriba.",
+    "it": "Scrivi una funzione che generi una matrice 2D `n x n` riempita con numeri da 1 a `n^2` in ordine a spirale oraria.\n\nLa spirale inizia dalla cella in alto a sinistra (0, 0) muovendosi verso destra, basso, sinistra e alto.",
+    "ru": "Напишите функцию, которая генерирует двумерную матрицу `n x n`, заполненную числами от 1 до `n^2` по часовой стрелке по спирали.\n\nСпираль начинается в левой верхней ячейке (0, 0) и движется вправо, вниз, влево и вверх вовнутрь.",
+    "tr": "Saat yönünde spiral düzenle 1'den `n^2`'ye kadar sayılarla dolu `n x n` boyutunda 2D bir matris üreten bir fonksiyon yazın.\n\nSpiral, sol üst hücreden (0, 0) başlayarak sağa, aşağıya, sola ve yukarıya doğru içeriye kıvrılarak ilerler.",
+    "zh": "编写一个函数，生成一个 `n x n` 的二维矩阵，按照顺时针螺旋顺序填入从 1 到 `n^2` 的数字。\n\n螺旋从左上角单元格 (0, 0) 开始，向右、向下、向左、向上延伸，并不断向内螺旋。",
+    "ar": "اكتب دالة تُنشئ مصفوفة ثنائية الأبعاد بحجم `n x n` مملوءة بالأرقام من 1 إلى `n^2` بترتيب حلزوني باتجاه عقارب الساعة.\n\nيبدأ الحلزون من الخلية العلوية اليسرى (0, 0) ممتداً باتجاه اليمين، ثم الأسفل، ثم اليسار، ثم الأعلى نحو الداخل."
+  },
+  "signature": "def generate_spiral(n: int) -> list[list[int]]:",
+  "examples": [
+    {
+      "input": "generate_spiral(3)",
+      "output": "[[1, 2, 3], [8, 9, 4], [7, 6, 5]]"
+    },
+    {
+      "input": "generate_spiral(1)",
+      "output": "[[1]]"
+    }
+  ],
+  "forbidden": []
+}

@@ -1,0 +1,50 @@
+{
+  "id": 5,
+  "level": 3,
+  "difficulty": "medium",
+  "name": "py_hidenp",
+  "file": "py_hidenp.py",
+  "description": {
+    "en": "Write a function that checks if the string 'small' is a subsequence\nof 'big'. A subsequence means all characters of 'small' appear in 'big'\nin the same order, but not necessarily consecutively.\nFunction is case-sensitive.",
+    "de": "Schreibe eine Funktion, die prüft, ob die Zeichenkette 'small' eine Teilfolge (Subsequence) von 'big' ist. Eine Teilfolge bedeutet, dass alle Zeichen von 'small' in 'big' in derselben Reihenfolge vorkommen, aber nicht unbedingt aufeinanderfolgend. Die Funktion berücksichtigt Groß- und Kleinschreibung.",
+    "fr": "Écris une fonction qui vérifie si la chaîne 'small' est une sous-suite (subsequence) de 'big'. Une sous-suite signifie que tous les caractères de 'small' apparaissent dans 'big' dans le même ordre, mais pas nécessairement de manière consécutive. La fonction est sensible à la casse.",
+    "es": "Escribe una función que compruebe si la cadena 'small' es una subsecuencia de 'big'. Una subsecuencia significa que todos los caracteres de 'small' aparecen en 'big' en el mismo orden, pero no necesariamente de forma consecutiva. La función distingue entre mayúsculas y minúsculas.",
+    "it": "Scrivi una funzione che verifichi se la stringa 'small' è una sottosequenza di 'big'. Una sottosequenza significa che tutti i caratteri di 'small' appaiono in 'big' nello stesso ordine, ma non necessariamente in modo consecutivo. La funzione è case-sensitive.",
+    "ru": "Напишите функцию, которая проверяет, является ли строка 'small' подпоследовательностью строки 'big'. Подпоследовательность означает, что все символы строки 'small' присутствуют в строке 'big' в том же порядке, но не обязательно подряд. Функция чувствительна к регистру.",
+    "tr": "'small' dizesinin 'big' dizesinin bir alt dizisi (subsequence) olup olmadığını kontrol eden bir fonksiyon yazın. Alt dizi, 'small' dizesindeki tüm karakterlerin 'big' dizesinde aynı sırada, ancak ardışık olması gerekmeksizin bulunması anlamına gelir. Fonksiyon büyük/küçük harfe duyarlıdır.",
+    "zh": "编写一个函数，检查字符串 'small' 是否为 'big' 的子序列（Subsequence）。子序列意味着 'small' 中的所有字符都按相同顺序出现在 'big' 中，但不需要连续出现。函数区分大小写。",
+    "ar": "اكتب دالة تتحقق مما إذا كانت السلسلة النصية 'small' تشكل سلسلة فرعية (Subsequence) من السلسلة 'big'. السلسلة الفرعية تعني أن جميع أحرف 'small' تظهر في 'big' بنفس الترتيب، ولكن ليس بالضرورة بشكل متتابع. الدالة حساسة لحالة الأحرف."
+  },
+  "signature": "def hidenp(small: str, big: str) -> bool:",
+  "examples": [
+    {
+      "input": "hidenp(\"abc\", \"a1b2c3\")",
+      "output": "True"
+    },
+    {
+      "input": "hidenp(\"ace\", \"abcde\")",
+      "output": "True"
+    },
+    {
+      "input": "hidenp(\"aec\", \"abcde\")",
+      "output": "False"
+    },
+    {
+      "input": "hidenp(\"\", \"abc\")",
+      "output": "True"
+    },
+    {
+      "input": "hidenp(\"abc\", \"ab\")",
+      "output": "False"
+    },
+    {
+      "input": "hidenp(\"aaaa\", \"aaa\")",
+      "output": "False"
+    },
+    {
+      "input": "hidenp(\"sing\",\"subsequence testing\")",
+      "output": "True"
+    }
+  ],
+  "forbidden": []
+}

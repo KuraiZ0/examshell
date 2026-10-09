@@ -1,0 +1,46 @@
+{
+  "id": 14,
+  "level": 6,
+  "difficulty": "hard",
+  "name": "py_whisper_cipher",
+  "file": "py_whisper_cipher.py",
+  "description": {
+    "en": "Write a function that creates a Caesar cipher by shifting letters in a\nstring by a given amount.\nNon-alphabetic characters should remain unchanged.\nThe shift can be negative (shift left).",
+    "de": "Schreibe eine Funktion, die eine einfache Verschlüsselung erzeugt, indem Buchstaben in einem String um einen gegebenen Betrag verschoben werden. Nicht-alphabetische Zeichen bleiben unverändert.",
+    "fr": "Écris une fonction qui réalise un chiffrement simple en décalant les lettres d’une chaîne d’un montant donné. Les caractères non alphabétiques restent inchangés.",
+    "es": "Escribe una función que cree un cifrado simple desplazando las letras de una cadena una cantidad dada. Los caracteres no alfabéticos deben permanecer iguales.",
+    "it": "Scrivi una funzione che crei una cifratura semplice spostando le lettere di una stringa di una quantità data. I caratteri non alfabetici restano invariati.",
+    "ru": "Напишите функцию, реализующую шифр Цезаря путем сдвига букв в строке на заданное число позиций. Небуквенные символы должны оставаться без изменений. Сдвиг может быть отрицательным (сдвиг влево).",
+    "tr": "Bir dizedeki harfleri belirli bir miktarda kaydırarak Sezar şifrelemesi oluşturan bir fonksiyon yazın.\nAlfabetik olmayan karakterler değişmeden kalmalıdır.\nKaydırma negatif olabilir (sola kaydırma).",
+    "zh": "编写一个函数，通过将字符串中的字母移动指定偏移量来创建凯撒密码。\n非字母字符应保持不变。\n偏移量可以为负数（向左移动）。",
+    "ar": "اكتب دالة تنشئ تشفير قيصر (Caesar cipher) عن طريق إزاحة الحروف في السلسلة النصية بمقدار محدد.\nيجب أن تظل الأحرف غير الهجائية دون أي تغيير.\nيمكن أن تكون الإزاحة سالبة (إزاحة نحو اليسار)."
+  },
+  "signature": "def whisper_cipher(text: str, shift: int) -> str:",
+  "examples": [
+    {
+      "input": "whisper_cipher(\"hello\", 3)",
+      "output": "\"khoor\""
+    },
+    {
+      "input": "whisper_cipher(\"Hello World!\", 1)",
+      "output": "\"Ifmmp Xpsme!\""
+    },
+    {
+      "input": "whisper_cipher(\"xyz\", 3)",
+      "output": "\"abc\""
+    },
+    {
+      "input": "whisper_cipher(\"ABC123def\", 5)",
+      "output": "\"FGH123ijk\""
+    },
+    {
+      "input": "whisper_cipher(\"\", 10)",
+      "output": "\"\""
+    },
+    {
+      "input": "whisper_cipher(\"abc\", -3)",
+      "output": "\"xyz\""
+    }
+  ],
+  "forbidden": []
+}

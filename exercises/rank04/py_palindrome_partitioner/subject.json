@@ -1,0 +1,34 @@
+{
+  "id": 5,
+  "level": 3,
+  "difficulty": "hard",
+  "name": "py_palindrome_partitioner",
+  "file": "py_palindrome_partitioner.py",
+  "description": {
+    "en": "Given a string `s`, find the minimum number of cuts needed to partition it such that every resulting substring is a palindrome.\n\nA cut divides the string between two characters. With `c` cuts, the string is split into `c + 1` substrings. We want the minimum number of cuts `c` such that all parts are palindromes.\n\nReturn this minimum number of cuts (an integer).\n\nConstraints:\n- An empty string or a string of length 1 is already a palindrome -> 0 cuts.\n- If the entire string is already a palindrome -> 0 cuts.\n- In the worst case (all characters are distinct), the result is len(s) - 1 cuts.",
+    "de": "Finde für einen gegebenen String s die minimale Anzahl an Schnitten, die nötig sind, um ihn so zu zerteilen, dass jeder resultierende Teilstring ein Palindrom ist.\n\n- Gibt die minimale Anzahl an Schnitten (Ganzzahl) zurück\n- Ein String der Länge 1 erfordert 0 Schnitte\n- Ein leerer String erfordert 0 Schnitte",
+    "fr": "Étant donné une chaîne s, trouve le nombre minimum de découpes nécessaires pour la partitionner de manière à ce que chaque sous-chaîne résultante soit un palindrome.\n\n- Renvoie le nombre minimum de découpes (un entier)\n- Une chaîne de longueur 1 nécessite 0 découpe\n- Une chaîne vide nécessite 0 découpe",
+    "es": "Dada una cadena s, encuentra el número mínimo de cortes necesarios para particionarla de manera que cada subcadena resultante sea un palíndromo.\n\n- Devuelve el número mínimo de cortes (un entero)\n- Una cadena de longitud 1 requiere 0 cortes\n- Una cadena vacía requiere 0 cortes",
+    "it": "Data una stringa s, trova il numero minimo di tagli necessari per partizionarla in modo che ogni sottostringa risultante sia un palindromo.\n\n- Restituisce il numero minimo di tagli (un intero)\n- Una stringa di lunghezza 1 richiede 0 tagli\n- Una stringa vuota richiede 0 tagli",
+    "ru": "Дана строка s. Найдите минимальное количество разрезов, необходимых для разделения строки так, чтобы каждая полученная подстрока была палиндромом.\n\nРазрез делит строку между двумя символами. При c разрезах строка делится на c + 1 подстроку. Требуется найти минимальное количество разрезов c, при котором все части являются палиндромами.\n\nВерните это минимальное количество разрезов (целое число).\n\nОграничения:\n- Пустая строка или строка длиной 1 уже является палиндромом -> 0 разрезов.\n- Если вся строка уже является палиндромом -> 0 разрезов.\n- В худшем случае (все символы различны) результат равен len(s) - 1 разрезов.",
+    "tr": "Verilen bir s dizesi için, ortaya çıkan her alt dizenin bir palindrom olacağı şekilde bölmek için gereken minimum kesme sayısını bulun.\n\n- Minimum kesme sayısını döndürün (tamsayı)\n- 1 uzunluğundaki dize 0 kesme gerektirir\n- Boş dize 0 kesme gerektirir",
+    "zh": "给定一个字符串 s，找出将其分割所需的最小切割次数，使分割出的每个子串都是回文串。\n\n- 返回最小切割次数（整数）\n- 长度为 1 的字符串需要 0 次切割\n- 空字符串需要 0 次切割",
+    "ar": "بالنظر إلى سلسلة نصية s، أوجد الحد الأدنى لعدد مرات التقسيم المطلوبة لتجزئتها بحيث تكون كل سلسلة فرعية ناتجة متناظرة (palindrome).\n\n- أرجع الحد الأدنى لعدد مرات التقسيم (عدد صحيح)\n- السلسلة ذات الطول 1 تتطلب 0 تقسيم\n- السلسلة الفارغة تتطلب 0 تقسيم"
+  },
+  "signature": "def palindrome_partitioner(s: str) -> int:",
+  "examples": [
+    {
+      "input": "palindrome_partitioner(\"aab\")",
+      "output": "1"
+    },
+    {
+      "input": "palindrome_partitioner(\"aba\")",
+      "output": "0"
+    },
+    {
+      "input": "palindrome_partitioner(\"abc\")",
+      "output": "2"
+    }
+  ],
+  "forbidden": []
+}
