@@ -1,8 +1,9 @@
 import cmd
+import re
 import shutil
 import sys
 
-from examshell.banner import LINES, WIDTH
+from examshell.banner import LINES
 from examshell.grader import grade
 from examshell.subjects import render_subject
 
@@ -15,6 +16,17 @@ G, R, Y, C, B, D, X = ("\033[32m", "\033[31m", "\033[33m", "\033[36m",
 def _fmt(seconds):
     s = int(seconds)
     return f"{s // 3600}:{s % 3600 // 60:02d}:{s % 60:02d}"
+
+
+def _crop(line, cols):
+    out, seen = [], 0
+    for tok in re.split(r"(\033\[[0-9;]*m)", line):
+        if tok.startswith("\033["):
+            out.append(tok)
+        else:
+            out.append(tok[:max(0, cols - seen)])
+            seen += len(tok)
+    return "".join(out) + X
 
 
 class ExamShell(cmd.Cmd):
@@ -46,8 +58,10 @@ class ExamShell(cmd.Cmd):
             self.stdout.write("\033[2J\033[H")
 
     def _banner(self):
-        if self.tty and shutil.get_terminal_size().columns >= WIDTH:
-            self.say("\n".join(LINES) + "\n")
+        if not self.tty:
+            return
+        cols = shutil.get_terminal_size().columns
+        self.say("\n".join(_crop(l, cols) for l in LINES) + "\n")
 
     def say(self, text=""):
         self.stdout.write(text + "\n")
