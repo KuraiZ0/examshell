@@ -72,6 +72,25 @@ class CliTest(unittest.TestCase):
         code, out = self.call(["list"])
         self.assertEqual(sum(1 for l in out.splitlines() if l.startswith("  L")), 28)
 
+    def test_option_order_variants(self):
+        cases = [
+            ["practice", "--rank", "03", "py_anagram"],
+            ["practice", "py_anagram", "--rank", "03", "--lang", "fr"],
+            ["--rank", "04", "practice", "py_merge_sorted_lists"],
+        ]
+        for argv in cases:
+            with self.subTest(argv=argv):
+                code, out = self.call(argv, "quit\n")
+                self.assertEqual(code, 0)
+                self.assertIn(argv[argv.index(next(a for a in argv if a.startswith("py_")))], out)
+
+    def test_list_with_options_either_side(self):
+        for argv in (["list", "--rank", "03"], ["--rank", "03", "list"], ["--lang", "fr", "list", "--seed", "1"]):
+            with self.subTest(argv=argv):
+                code, out = self.call(argv)
+                self.assertEqual(code, 0)
+                self.assertIn("rank03", out)
+
 
 if __name__ == "__main__":
     unittest.main()

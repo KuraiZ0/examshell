@@ -34,7 +34,7 @@ def _list(exercises, out):
 def main(argv, stdin=None, stdout=None):
     out = stdout or sys.stdout
     inp = stdin or sys.stdin
-    args = _parser().parse_args(argv)
+    args = _parser().parse_intermixed_args(argv)
     exercises = load_exercises()
     if args.command == "list":
         _list(exercises, out)
