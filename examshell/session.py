@@ -1,6 +1,7 @@
 import time
 
 INITIAL_COOLDOWN = 120
+STAGES = 4
 
 
 class Session:
@@ -10,7 +11,10 @@ class Session:
         self.rng = rng
         self.clock = clock
         self.duration = duration
-        self.levels = sorted({e.level for e in self.exercises})
+        pool = sorted(self.exercises, key=lambda e: (e.level, e.name))
+        n = min(STAGES, len(pool))
+        self._groups = [pool[i * len(pool) // n:(i + 1) * len(pool) // n] for i in range(n)] if n else []
+        self.levels = list(range(1, n + 1))
         self.passed_levels = 0
         self._start = clock()
         self.fail_count = 0
@@ -20,6 +24,10 @@ class Session:
         self._pick()
 
     @property
+    def stage(self):
+        return self._idx + 1
+
+    @property
     def finished(self):
         return self.current is None
 
@@ -27,8 +35,7 @@ class Session:
         if self._idx >= len(self.levels):
             self.current = None
             return
-        level = self.levels[self._idx]
-        self.current = self.rng.choice([e for e in self.exercises if e.level == level])
+        self.current = self.rng.choice(self._groups[self._idx])
 
     def elapsed(self):
         return self.clock() - self._start

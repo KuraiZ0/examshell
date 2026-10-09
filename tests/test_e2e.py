@@ -18,7 +18,7 @@ class EndToEndTest(unittest.TestCase):
             env = dict(os.environ, EXAMSHELL_HOME=str(work / "home"),
                        PYTHONPATH=str(ROOT))
             rank = [e for e in load_exercises() if e.rank == "04"]
-            levels = sorted({e.level for e in rank})
+            levels = range(4)
             # Pre-place every candidate file: only the drawn exercise is graded.
             for e in rank:
                 d = work / "rendu" / e.name

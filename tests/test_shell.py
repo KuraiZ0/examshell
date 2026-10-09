@@ -128,19 +128,11 @@ class ShellTest(unittest.TestCase):
         self.assertEqual(out.count("Final score"), 1)
         self.assertEqual(len(self.store.data["sessions"]), 1)
 
-    def test_ctrl_c_at_prompt_does_not_end_exam(self):
-        real = ExamShell.cmdloop
-        calls = []
-
+    def test_ctrl_c_at_prompt_quits(self):
         def fake(self_, intro=None):
-            calls.append(1)
-            if len(calls) == 1:
-                raise KeyboardInterrupt
-            return real(self_, intro)
+            raise KeyboardInterrupt
         with mock.patch.object(ExamShell, "cmdloop", fake):
-            out, _ = self.run_shell("quit\n")
-        self.assertEqual(len(calls), 2)
-        self.assertIn("(type quit to leave)", out)
+            out, _ = self.run_shell("")
         self.assertEqual(out.count("Final score"), 1)
         self.assertEqual(len(self.store.data["sessions"]), 1)
 

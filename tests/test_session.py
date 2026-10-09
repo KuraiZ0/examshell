@@ -27,15 +27,16 @@ class SessionTest(unittest.TestCase):
 
     def test_only_rank_exercises_and_levels(self):
         s = self.make()
-        self.assertEqual(s.levels, [1, 2])
-        self.assertIn(s.current.name, ("a", "b"))
+        self.assertEqual(s.levels, [1, 2, 3])
+        self.assertEqual(s.current.name, "a")
 
     def test_progress_and_score(self):
         s = self.make()
         s.submit(False)
-        self.assertEqual(s.current.level, 1)
+        self.assertEqual(s.stage, 1)
         s.submit(True)
-        self.assertEqual(s.current.name, "c")
+        self.assertEqual(s.current.name, "b")
+        s.submit(True)
         s.submit(True)
         self.assertTrue(s.finished)
         self.assertIsNone(s.current)
@@ -44,7 +45,7 @@ class SessionTest(unittest.TestCase):
     def test_partial_score(self):
         s = self.make()
         s.submit(True)
-        self.assertEqual(s.score(), 50)
+        self.assertEqual(s.score(), 34)
 
     def test_timer(self):
         clock = FakeClock()
@@ -60,3 +61,15 @@ class SessionTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class StagesTest(unittest.TestCase):
+    def test_max_four_stages(self):
+        exos = [ex("03", f"e{i}", i % 6 + 1) for i in range(14)]
+        s = Session(exos, "03", random.Random(1))
+        self.assertEqual(s.levels, [1, 2, 3, 4])
+        n = 0
+        while not s.finished:
+            s.submit(True)
+            n += 1
+        self.assertEqual((n, s.score()), (4, 100))

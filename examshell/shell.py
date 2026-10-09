@@ -59,7 +59,7 @@ class ExamShell(cmd.Cmd):
                     break
                 except KeyboardInterrupt:
                     self.say("")
-                    self.say("(type quit to leave)")
+                    break
         finally:
             self._finish()
 
@@ -99,7 +99,7 @@ class ExamShell(cmd.Cmd):
         self._clear()
         left = "unlimited" if self.practice else _fmt(s.remaining())
         self.say(BAR)
-        self.say(f"  Level {ex.level}/{s.levels[-1]}  |  {self.c(C, ex.name)}")
+        self.say(f"  Level {s.stage}/{s.levels[-1]}  |  {self.c(C, ex.name)}")
         self.say(f"  Score: {self.c(G, str(s.score()) + '/100')}  |  Time left: {left}")
         self.say(BAR + "\n")
         self.say(f"  Subject: {self.c(G, f'subjects/{ex.name}/{ex.name}.txt')}")
@@ -161,7 +161,7 @@ class ExamShell(cmd.Cmd):
         left = "unlimited" if self.practice else _fmt(s.remaining())
         self.say(f"\n  -- Status ----------------------------")
         self.say(f"  Score : {s.score()}/100")
-        self.say(f"  Level : {ex.level}/{s.levels[-1]}  (rank {s.rank})")
+        self.say(f"  Level : {s.stage}/{s.levels[-1]}  (rank {s.rank})")
         self.say(f"  Task  : {ex.name}")
         self.say(f"  Time  : {left}")
         cd = 0 if self.practice else s.cooldown_remaining()
