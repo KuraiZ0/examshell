@@ -38,6 +38,23 @@ class CliTest(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertIn("Assignment name", out)
 
+    def test_rank_short_form_normalised(self):
+        code, out = self.call(["--rank", "3", "--seed", "1"], "quit\n")
+        self.assertEqual(code, 0)
+        self.assertIn("Assignment name", out)
+        code, out = self.call(["--seed", "1"], "4\nquit\n")
+        self.assertEqual(code, 0)
+        self.assertIn("Assignment name", out)
+
+    def test_ctrl_c_on_rank_prompt(self):
+        class Boom:
+            def readline(self):
+                raise KeyboardInterrupt
+        out = io.StringIO()
+        code = main(["--workdir", self.work], stdin=Boom(), stdout=out)
+        self.assertEqual(code, 2)
+        self.assertNotIn("Traceback", out.getvalue())
+
     def test_invalid_rank_input(self):
         code, out = self.call([], "99\n")
         self.assertEqual(code, 2)

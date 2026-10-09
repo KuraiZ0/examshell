@@ -179,6 +179,20 @@ class HelperExampleTest(unittest.TestCase):
         self.assertEqual(r.layer, "examples")
         self.assertNotIn("Traceback", " ".join(r.details))
 
+    def test_bom_file_passes(self):
+        p = write("py_demo.py", GOOD)
+        p.write_bytes(b"\xef\xbb\xbf" + p.read_bytes())
+        r = grade(SUBJECT, p)
+        self.assertTrue(r.passed, r)
+
+    def test_nul_byte_is_clean_load_failure(self):
+        p = write("py_demo.py", GOOD)
+        p.write_bytes(b"x = 1\x00\n" + p.read_bytes())
+        r = grade(SUBJECT, p)
+        self.assertFalse(r.passed)
+        self.assertEqual(r.layer, "load")
+        self.assertNotIn("Traceback", " ".join(r.details))
+
 
 if __name__ == "__main__":
     unittest.main()

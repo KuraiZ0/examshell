@@ -32,7 +32,7 @@ Dans le dossier de travail, à l'emplacement `rendu/<exo>/<fichier>`
 - `subject` : réaffiche le sujet
 - `grademe` : lance la correction
 - `status` : état de la session (niveau, temps restant)
-- `quit` : quitte
+- `quit` : quitte (Ctrl-C ne termine pas l'examen : il revient à l'invite ; Ctrl-D termine la session)
 
 En `practice`, deux commandes de plus : `solution` (affiche la solution de
 référence) et `skip` (abandonne l'exercice sans le valider).

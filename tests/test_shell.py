@@ -119,11 +119,44 @@ class ShellTest(unittest.TestCase):
         sh.do_grademe("")
         self.assertIn("No current exercise", out.getvalue())
 
-    def test_keyboard_interrupt_ends_cleanly(self):
+    def test_ctrl_c_during_grademe_returns_to_prompt(self):
         with mock.patch("examshell.shell.grade", side_effect=KeyboardInterrupt):
-            out, _ = self.run_shell("grademe\n")
+            out, s = self.run_shell("grademe\nstatus\nquit\n")
+        self.assertIn("Interrupted.", out)
+        self.assertIn("Level", out)  # session continued
+        self.assertEqual(s.current.name, "one")
         self.assertEqual(out.count("Final score"), 1)
         self.assertEqual(len(self.store.data["sessions"]), 1)
+
+    def test_ctrl_c_at_prompt_does_not_end_exam(self):
+        real = ExamShell.cmdloop
+        calls = []
+
+        def fake(self_, intro=None):
+            calls.append(1)
+            if len(calls) == 1:
+                raise KeyboardInterrupt
+            return real(self_, intro)
+        with mock.patch.object(ExamShell, "cmdloop", fake):
+            out, _ = self.run_shell("quit\n")
+        self.assertEqual(len(calls), 2)
+        self.assertIn("(type quit to leave)", out)
+        self.assertEqual(out.count("Final score"), 1)
+        self.assertEqual(len(self.store.data["sessions"]), 1)
+
+    def test_eof_prints_newline_before_final_score(self):
+        out, _ = self.run_shell("")
+        self.assertIn("\nFinal score", out)
+        self.assertTrue(out.endswith("levels)\n"))
+        self.assertIn("examshell> \nFinal score", out)
+
+    def test_status_shows_attempts(self):
+        out, _ = self.run_shell("status\nquit\n")
+        self.assertIn("Attempts: 0", out)
+        self.store.record_attempt("04/one", False)
+        self.store.record_attempt("04/one", False)
+        out, _ = self.run_shell("status\nquit\n")
+        self.assertIn("Attempts: 2", out)
 
     def test_exception_propagates_after_finish(self):
         with mock.patch("examshell.shell.grade", side_effect=RuntimeError("boom")):

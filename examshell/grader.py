@@ -65,11 +65,13 @@ def grade(subject, user_file, solution=None, gen=None, timeout=5.0, diff_cases=2
     func = function_name(subject["signature"])
     if not user_file.is_file():
         return GradeResult(False, "load", [f"file not found: {subject['file']}"])
-    source = user_file.read_text(encoding="utf-8", errors="replace")
+    source = user_file.read_text(encoding="utf-8-sig", errors="replace")
     try:
         hits = check_forbidden(source, subject.get("forbidden", []))
     except SyntaxError as e:
         return GradeResult(False, "load", [f"syntax error line {e.lineno}: {e.msg}"])
+    except ValueError as e:
+        return GradeResult(False, "load", [f"cannot parse file: {e}"])
     if hits:
         return GradeResult(False, "forbidden", [f"forbidden: {h}" for h in hits])
 

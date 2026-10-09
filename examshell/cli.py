@@ -11,11 +11,15 @@ from examshell.subjects import load_exercises
 RANKS = ("03", "04", "05")
 
 
+def _rank(value):
+    return value.strip().zfill(2)
+
+
 def _parser():
     ap = argparse.ArgumentParser(prog="examshell")
     ap.add_argument("command", nargs="?", choices=["practice", "list"])
     ap.add_argument("exercise", nargs="?")
-    ap.add_argument("--rank", choices=RANKS)
+    ap.add_argument("--rank", type=_rank, choices=RANKS)
     ap.add_argument("--lang", choices=["en", "fr"], default="en")
     ap.add_argument("--workdir", default=".")
     ap.add_argument("--seed", type=int)
@@ -51,7 +55,11 @@ def main(argv, stdin=None, stdout=None):
     if not rank:
         out.write("Rank (03/04/05): ")
         out.flush()
-        rank = inp.readline().strip()
+        try:
+            rank = _rank(inp.readline())
+        except KeyboardInterrupt:
+            out.write("\nAborted.\n")
+            return 2
     if rank not in RANKS:
         out.write(f"Invalid rank: {rank!r}\n")
         return 2

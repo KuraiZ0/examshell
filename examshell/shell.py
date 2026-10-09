@@ -32,9 +32,13 @@ class ExamShell(cmd.Cmd):
     def run(self):
         try:
             self._present()
-            self.cmdloop(intro=None)
-        except KeyboardInterrupt:
-            self.say("")
+            while True:
+                try:
+                    self.cmdloop(intro=None)
+                    break
+                except KeyboardInterrupt:
+                    self.say("")
+                    self.say("(type quit to leave)")
         finally:
             self._finish()
 
@@ -79,6 +83,7 @@ class ExamShell(cmd.Cmd):
         self.say(f"Unknown command: {line}")
 
     def do_EOF(self, arg):
+        self.say("")
         return True
 
     # --- commands --------------------------------------------------
@@ -96,6 +101,9 @@ class ExamShell(cmd.Cmd):
         self.say(f"Rank {s.rank} - Level {ex.level}/{s.levels[-1]} - {ex.name}")
         left = "unlimited" if self.practice else _fmt(s.remaining())
         self.say(f"Time left: {left}")
+        rec = self.store.data["exercises"].get(ex.key)
+        attempts = rec.get("attempts", 0) if isinstance(rec, dict) else 0
+        self.say(f"Attempts: {attempts}")
 
     def do_subject(self, arg):
         """Show the current subject again."""
@@ -113,7 +121,12 @@ class ExamShell(cmd.Cmd):
         sol = ex.solution_path if ex.solution_path.exists() else None
         gen = ex.gen_path if ex.has_gen else None
         self.say("Grading...")
-        res = grade(ex.subject, user_file, solution=sol, gen=gen)
+        try:
+            res = grade(ex.subject, user_file, solution=sol, gen=gen)
+        except KeyboardInterrupt:
+            self.say("")
+            self.say("Interrupted.")
+            return
         self.store.record_attempt(ex.key, res.passed)
         self.store.save()
         if res.passed:

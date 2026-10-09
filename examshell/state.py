@@ -28,6 +28,13 @@ class Store:
                 or not isinstance(data.get("sessions"), list)
                 or not isinstance(data.get("exercises"), dict)):
             return _empty()
+
+        def count(v):
+            return isinstance(v, int) and not isinstance(v, bool)
+        data["exercises"] = {
+            k: v for k, v in data["exercises"].items()
+            if isinstance(v, dict) and count(v.get("attempts")) and count(v.get("passed"))}
+        data["sessions"] = [s for s in data["sessions"] if isinstance(s, dict)]
         return data
 
     def save(self):

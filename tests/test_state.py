@@ -46,6 +46,30 @@ class StateTest(unittest.TestCase):
         s.record_attempt("04/a", True)
         self.assertFalse(s.save())
 
+    def _write_raw(self, data):
+        p = self.path()
+        p.parent.mkdir(parents=True)
+        p.write_text(json.dumps(data))
+        return p
+
+    def test_bad_exercise_entries_are_dropped(self):
+        for bad in ({"03/py_anagram": 5}, {"x": {}}, {"x": {"attempts": "a", "passed": 1}},
+                    {"x": {"attempts": True, "passed": 1}}, {"x": None}):
+            s = Store(self._write_raw({"exercises": bad, "sessions": []}))
+            self.assertEqual(s.data["exercises"], {}, bad)
+            s.record_attempt("x", True)
+            s.record_attempt("03/py_anagram", False)
+            self.assertEqual(s.never_passed(["x", "03/py_anagram"]), ["03/py_anagram"])
+
+    def test_good_entries_kept_bad_sessions_dropped(self):
+        s = Store(self._write_raw({
+            "exercises": {"a": {"attempts": 2, "passed": 1}, "b": 3},
+            "sessions": [1, "x", None, {"rank": "04", "score": 1}]}))
+        self.assertEqual(s.data["exercises"], {"a": {"attempts": 2, "passed": 1}})
+        self.assertEqual(s.data["sessions"], [{"rank": "04", "score": 1}])
+        s.record_session("04", 1, 2, 3)
+        self.assertTrue(s.save())
+
     def test_never_passed(self):
         s = Store(self.path())
         s.record_attempt("04/a", True)
