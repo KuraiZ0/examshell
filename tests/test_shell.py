@@ -66,9 +66,9 @@ class ShellTest(unittest.TestCase):
         return out.getvalue(), session
 
     def test_subject_file_written_and_displayed(self):
-        out, s = self.run_shell("quit\n")
+        out, s = self.run_shell("subject\nquit\n")
         self.assertIn("Assignment name  : one", out)
-        self.assertTrue((self.work / "subject" / "subject.txt").exists())
+        self.assertTrue((self.work / "subjects" / "one" / "one.txt").exists())
         self.assertTrue((self.work / "rendu" / "one" / "one.py").exists())
 
     def test_grademe_fail_then_pass_advances(self):
@@ -98,7 +98,7 @@ class ShellTest(unittest.TestCase):
     def test_expired_clock_ends_session(self):
         self.clock = ExpiringClock()
         out, _ = self.run_shell("status\n")
-        self.assertIn("Time is up", out)
+        self.assertIn("TIME IS UP", out)
         self.assertIn("Final score", out)
 
     def test_skip_past_last_in_practice_ends_cleanly(self):
@@ -146,9 +146,9 @@ class ShellTest(unittest.TestCase):
 
     def test_eof_prints_newline_before_final_score(self):
         out, _ = self.run_shell("")
-        self.assertIn("\nFinal score", out)
-        self.assertTrue(out.endswith("levels)\n"))
-        self.assertIn("examshell> \nFinal score", out)
+        self.assertIn("Final score", out)
+        self.assertTrue(out.rstrip().endswith("=" * 50))
+        self.assertIn("exam > \n", out)
 
     def test_status_shows_attempts(self):
         out, _ = self.run_shell("status\nquit\n")

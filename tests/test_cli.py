@@ -30,21 +30,21 @@ class CliTest(unittest.TestCase):
     def test_exam_with_rank_option(self):
         code, out = self.call(["--rank", "04", "--seed", "1"], "quit\n")
         self.assertEqual(code, 0)
-        self.assertIn("Assignment name", out)
+        self.assertIn("Subject: subjects/", out)
         self.assertIn("Final score", out)
 
     def test_exam_asks_for_rank(self):
         code, out = self.call(["--seed", "1"], "04\nquit\n")
         self.assertEqual(code, 0)
-        self.assertIn("Assignment name", out)
+        self.assertIn("Subject: subjects/", out)
 
     def test_rank_short_form_normalised(self):
         code, out = self.call(["--rank", "3", "--seed", "1"], "quit\n")
         self.assertEqual(code, 0)
-        self.assertIn("Assignment name", out)
+        self.assertIn("Subject: subjects/", out)
         code, out = self.call(["--seed", "1"], "4\nquit\n")
         self.assertEqual(code, 0)
-        self.assertIn("Assignment name", out)
+        self.assertIn("Subject: subjects/", out)
 
     def test_ctrl_c_on_rank_prompt(self):
         class Boom:
@@ -78,7 +78,7 @@ class CliTest(unittest.TestCase):
     def test_practice_random_in_rank(self):
         code, out = self.call(["practice", "--rank", "03", "--seed", "2"], "quit\n")
         self.assertEqual(code, 0)
-        self.assertIn("Assignment name", out)
+        self.assertIn("Subject: subjects/", out)
 
     def test_practice_unknown_exercise(self):
         code, out = self.call(["practice", "nope"])

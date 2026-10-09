@@ -5,13 +5,18 @@ from examshell.grader import grade
 from examshell.subjects import render_subject
 
 
+BAR = "=" * 50
+G, R, Y, C, B, D, X = ("\033[32m", "\033[31m", "\033[33m", "\033[36m",
+                       "\033[1m", "\033[2m", "\033[0m")
+
+
 def _fmt(seconds):
     s = int(seconds)
-    return f"{s // 3600:02d}:{s % 3600 // 60:02d}:{s % 60:02d}"
+    return f"{s // 3600}:{s % 3600 // 60:02d}:{s % 60:02d}"
 
 
 class ExamShell(cmd.Cmd):
-    prompt = "examshell> "
+    prompt = "  exam > "
 
     def __init__(self, session, workdir, store, lang="en", practice=False,
                  stdin=None, stdout=None):
@@ -24,6 +29,19 @@ class ExamShell(cmd.Cmd):
         self.lang = lang
         self.practice = practice
         self._ended = False
+        self.tty = bool(getattr(self.stdout, "isatty", lambda: False)()
+                        and getattr(self.stdin, "isatty", lambda: False)())
+        if practice:
+            self.prompt = "  practice > "
+        if not self.tty:
+            self.prompt = self.prompt.strip() + " "
+
+    def c(self, code, text):
+        return f"{code}{text}{X}" if self.tty else text
+
+    def _clear(self):
+        if self.tty:
+            self.stdout.write("\033[2J\033[H")
 
     def say(self, text=""):
         self.stdout.write(text + "\n")
@@ -31,6 +49,9 @@ class ExamShell(cmd.Cmd):
     # --- lifecycle -------------------------------------------------
     def run(self):
         try:
+            if self.tty and not self.practice and not self._greet():
+                self._ended = True
+                return
             self._present()
             while True:
                 try:
@@ -42,21 +63,51 @@ class ExamShell(cmd.Cmd):
         finally:
             self._finish()
 
+    def _greet(self):
+        self._clear()
+        self.say(f"{BAR}\n        EXAM TRAINER  (Python)\n{BAR}\n")
+        self.say("   Type 'start' to begin the exam")
+        self.say("   Type 'quit'  to exit\n" + BAR + "\n")
+        while True:
+            try:
+                cmd = input("  > ").strip().lower()
+            except (EOFError, KeyboardInterrupt):
+                self.say("\n  Goodbye!")
+                return False
+            if cmd == "start":
+                self.session._start = self.session.clock()
+                return True
+            if cmd in ("quit", "exit"):
+                self.say("\n  Goodbye!")
+                return False
+            self.say("  Invalid command. Type 'start' or 'quit'.")
+
     def _present(self):
         ex = self.session.current
         if ex is None:
             return
+        s = self.session
         text = render_subject(ex.subject, self.lang)
-        d = self.workdir / "subject"
+        d = self.workdir / "subjects" / ex.name
         d.mkdir(parents=True, exist_ok=True)
-        (d / "subject.txt").write_text(text, encoding="utf-8")
+        (d / f"{ex.name}.txt").write_text(text, encoding="utf-8")
         rendu = self.workdir / "rendu" / ex.name
         rendu.mkdir(parents=True, exist_ok=True)
         stub = rendu / ex.subject["file"]
         if not stub.exists():
             stub.write_text(ex.subject["signature"] + "\n    pass\n", encoding="utf-8")
-        self.say(text)
-        self.say(f"Work in: rendu/{ex.name}/{ex.subject['file']}")
+        self._clear()
+        left = "unlimited" if self.practice else _fmt(s.remaining())
+        self.say(BAR)
+        self.say(f"  Level {ex.level}/{s.levels[-1]}  |  {self.c(C, ex.name)}")
+        self.say(f"  Score: {self.c(G, str(s.score()) + '/100')}  |  Time left: {left}")
+        self.say(BAR + "\n")
+        self.say(f"  Subject: {self.c(G, f'subjects/{ex.name}/{ex.name}.txt')}")
+        self.say(f"  Turn in: {self.c(G, f'rendu/{ex.name}/{ex.subject['file']}')}\n")
+        cmds = "grademe  status  subject  help  quit"
+        if self.practice:
+            cmds += "  solution  skip"
+        self.say(f"  Commands: {cmds}\n")
 
     def _finish(self):
         if self._ended:
@@ -69,11 +120,16 @@ class ExamShell(cmd.Cmd):
             self.store.save()
         except Exception:
             self.say("Warning: could not save progress.")
-        self.say(f"Final score: {s.score()}  ({s.passed_levels}/{len(s.levels)} levels)")
+        self.say(BAR)
+        self.say(f"   Final score: {s.score()}/100")
+        self.say(f"   Levels done: {s.passed_levels}/{len(s.levels)}")
+        if not self.practice:
+            self.say(f"   Time used  : {_fmt(s.elapsed())}")
+        self.say(BAR)
 
     def precmd(self, line):
         if self.session.expired() and not self.practice:
-            self.say("Time is up!")
+            self.say("  TIME IS UP!")
             return "quit"
         return line
 
@@ -102,12 +158,28 @@ class ExamShell(cmd.Cmd):
         if ex is None:
             self.say("No current exercise.")
             return
-        self.say(f"Rank {s.rank} - Level {ex.level}/{s.levels[-1]} - {ex.name}")
         left = "unlimited" if self.practice else _fmt(s.remaining())
-        self.say(f"Time left: {left}")
+        self.say(f"\n  -- Status ----------------------------")
+        self.say(f"  Score : {s.score()}/100")
+        self.say(f"  Level : {ex.level}/{s.levels[-1]}  (rank {s.rank})")
+        self.say(f"  Task  : {ex.name}")
+        self.say(f"  Time  : {left}")
+        cd = 0 if self.practice else s.cooldown_remaining()
+        if cd > 0:
+            self.say(f"  Cooldown : {_fmt(cd)}")
         rec = self.store.data["exercises"].get(ex.key)
         attempts = rec.get("attempts", 0) if isinstance(rec, dict) else 0
-        self.say(f"Attempts: {attempts}")
+        self.say(f"  Attempts: {attempts}\n")
+
+    def do_help(self, arg):
+        """Show commands."""
+        self.say("\n  grademe   grade your current solution")
+        self.say("  status    score, level, time, cooldown, attempts")
+        self.say("  subject   show the current subject")
+        self.say("  quit      abort and show final score")
+        if self.practice:
+            self.say("  solution  show the reference solution\n  skip      next exercise")
+        self.say("")
 
     def do_subject(self, arg):
         """Show the current subject again."""
@@ -121,10 +193,15 @@ class ExamShell(cmd.Cmd):
         if ex is None:
             self.say("No current exercise.")
             return
+        if not self.practice:
+            cd = self.session.cooldown_remaining()
+            if cd > 0:
+                self.say(self.c(Y, f"\n  Cooldown active! Wait {_fmt(cd)} before grading again.\n"))
+                return
         user_file = self.workdir / "rendu" / ex.name / ex.subject["file"]
         sol = ex.solution_path if ex.solution_path.exists() else None
         gen = ex.gen_path if ex.has_gen else None
-        self.say("Grading...")
+        self.say(f"\n  Running checks on {ex.name}...")
         try:
             res = grade(ex.subject, user_file, solution=sol, gen=gen)
         except KeyboardInterrupt:
@@ -134,12 +211,20 @@ class ExamShell(cmd.Cmd):
         self.store.record_attempt(ex.key, res.passed)
         self.store.save()
         if res.passed:
-            self.say("Success!")
+            self.say(self.c(G, "\n  Success! All checks passed."))
             self.session.submit(True)
             if not self.session.finished:
+                if self.tty:
+                    try:
+                        input("  Press Enter to continue to the next level...")
+                    except (EOFError, KeyboardInterrupt):
+                        pass
                 self._present()
             return
-        self.say("Failure!")
+        self.say(self.c(R, "\n  Failure!"))
+        if not self.practice:
+            self.session.register_failure()
+            self.say(self.c(Y, f"  Next grademe available in: {_fmt(self.session.cooldown())}"))
         if self.practice:
             for line in res.details:
                 self.say(f"  [{res.layer}] {line}")
