@@ -47,10 +47,14 @@ class ExamShell(cmd.Cmd):
         if ex is None:
             return
         text = render_subject(ex.subject, self.lang)
-        d = self.workdir / "subjects" / ex.name
+        d = self.workdir / "subject"
         d.mkdir(parents=True, exist_ok=True)
         (d / "subject.txt").write_text(text, encoding="utf-8")
-        (self.workdir / "rendu" / ex.name).mkdir(parents=True, exist_ok=True)
+        rendu = self.workdir / "rendu" / ex.name
+        rendu.mkdir(parents=True, exist_ok=True)
+        stub = rendu / ex.subject["file"]
+        if not stub.exists():
+            stub.write_text(ex.subject["signature"] + "\n    pass\n", encoding="utf-8")
         self.say(text)
         self.say(f"Work in: rendu/{ex.name}/{ex.subject['file']}")
 

@@ -17,7 +17,7 @@ Options :
 
 - `--rank 03|04|05` : rank à passer (demandé au lancement si absent)
 - `--lang en|fr` : langue des sujets (défaut : `en`)
-- `--workdir DIR` : dossier de travail contenant `rendu/` (défaut : dossier courant)
+- `--workdir DIR` : dossier de travail contenant `subject/` (sujet courant) et `rendu/` (défaut : dossier courant)
 - `--seed N` : graine du tirage, pour rejouer le même tirage
 
 En mode `practice`, on peut aussi viser un exercice précis : `bin/examshell practice <exo>`.

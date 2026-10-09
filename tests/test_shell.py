@@ -68,8 +68,8 @@ class ShellTest(unittest.TestCase):
     def test_subject_file_written_and_displayed(self):
         out, s = self.run_shell("quit\n")
         self.assertIn("Assignment name  : one", out)
-        self.assertTrue((self.work / "subjects" / "one" / "subject.txt").exists())
-        self.assertTrue((self.work / "rendu" / "one").is_dir())
+        self.assertTrue((self.work / "subject" / "subject.txt").exists())
+        self.assertTrue((self.work / "rendu" / "one" / "one.py").exists())
 
     def test_grademe_fail_then_pass_advances(self):
         out, s = self.run_shell("grademe\n", writes={"one": "def inc(x): return x\n"})
