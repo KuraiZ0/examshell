@@ -141,6 +141,18 @@ class ShellTest(unittest.TestCase):
         sh.do_grademe("")
         self.assertIn("Failure", out.getvalue())
 
+    def test_save_failure_still_prints_score(self):
+        with mock.patch.object(self.store, "save", side_effect=OSError("disk")):
+            out, _ = self.run_shell("quit\n")
+        self.assertIn("Warning", out)
+        self.assertEqual(out.count("Final score"), 1)
+
+    def test_save_failure_does_not_replace_original_exception(self):
+        with mock.patch.object(self.store, "save", side_effect=OSError("disk")), \
+                mock.patch("examshell.shell.grade", side_effect=RuntimeError("boom")):
+            with self.assertRaises(RuntimeError):
+                self.run_shell("grademe\n")
+
     def test_quit_prints_final_score_once(self):
         out, _ = self.run_shell("quit\n")
         self.assertEqual(out.count("Final score"), 1)

@@ -55,9 +55,12 @@ class ExamShell(cmd.Cmd):
             return
         self._ended = True
         s = self.session
-        if not self.practice:
-            self.store.record_session(s.rank, s.passed_levels, len(s.levels), s.elapsed())
-        self.store.save()
+        try:
+            if not self.practice:
+                self.store.record_session(s.rank, s.passed_levels, len(s.levels), s.elapsed())
+            self.store.save()
+        except Exception:
+            self.say("Warning: could not save progress.")
         self.say(f"Final score: {s.score()}  ({s.passed_levels}/{len(s.levels)} levels)")
 
     def precmd(self, line):
