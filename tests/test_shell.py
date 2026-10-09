@@ -1,0 +1,135 @@
+import io
+import json
+import random
+import tempfile
+import unittest
+from pathlib import Path
+
+from examshell.session import Session
+from examshell.shell import ExamShell
+from examshell.state import Store
+from examshell.subjects import Exercise
+
+
+def make_exercise(root, name, level, solution_body):
+    d = Path(root) / "ex" / name
+    d.mkdir(parents=True)
+    subject = {
+        "level": level, "name": name, "file": f"{name}.py",
+        "signature": "def inc(x: int) -> int:",
+        "description": {"en": f"Increment ({name})."},
+        "examples": [{"input": "inc(1)", "output": "2"}],
+        "forbidden": [],
+    }
+    (d / "subject.json").write_text(json.dumps(subject))
+    (d / "solution.py").write_text(solution_body)
+    return Exercise("04", name, d, subject)
+
+
+class FakeClock:
+    t = 0.0
+
+    def __call__(self):
+        return self.t
+
+
+class ExpiringClock:
+    """0.0 on the first call (Session start), 99999 afterwards."""
+
+    def __init__(self):
+        self.calls = 0
+
+    def __call__(self):
+        self.calls += 1
+        return 0.0 if self.calls == 1 else 99999.0
+
+
+class ShellTest(unittest.TestCase):
+    def setUp(self):
+        self.work = Path(tempfile.mkdtemp())
+        self.exos = [make_exercise(self.work, "one", 1, "def inc(x): return x + 1\n"),
+                     make_exercise(self.work, "two", 2, "def inc(x): return x + 1\n")]
+        self.store = Store(self.work / "state.json")
+        self.clock = FakeClock()
+
+    def run_shell(self, commands, practice=False, writes=None):
+        session = Session(self.exos, "04", random.Random(0), clock=self.clock)
+        for name, body in (writes or {}).items():
+            p = self.work / "rendu" / name
+            p.mkdir(parents=True, exist_ok=True)
+            (p / f"{name}.py").write_text(body)
+        out = io.StringIO()
+        sh = ExamShell(session, self.work, self.store, practice=practice,
+                       stdin=io.StringIO(commands), stdout=out)
+        sh.run()
+        return out.getvalue(), session
+
+    def test_subject_file_written_and_displayed(self):
+        out, s = self.run_shell("quit\n")
+        self.assertIn("Assignment name  : one", out)
+        self.assertTrue((self.work / "subjects" / "one" / "subject.txt").exists())
+        self.assertTrue((self.work / "rendu" / "one").is_dir())
+
+    def test_grademe_fail_then_pass_advances(self):
+        out, s = self.run_shell("grademe\n", writes={"one": "def inc(x): return x\n"})
+        self.assertIn("Failure", out)
+        self.assertNotIn("expected", out)  # exam mode stays vague
+        self.assertEqual(s.current.name, "one")
+        out, s = self.run_shell("grademe\nquit\n", writes={"one": "def inc(x): return x + 1\n"})
+        self.assertIn("Success", out)
+        self.assertEqual(s.current.name, "two")
+
+    def test_practice_shows_details_and_solution(self):
+        out, _ = self.run_shell("grademe\nsolution\nquit\n", practice=True,
+                                writes={"one": "def inc(x): return x\n"})
+        self.assertIn("expected 2", out)
+        self.assertIn("def inc(x): return x + 1", out)
+
+    def test_status_and_unknown_command(self):
+        out, _ = self.run_shell("status\nbogus\nquit\n")
+        self.assertIn("Level", out)
+        self.assertIn("Unknown command", out)
+
+    def test_eof_ends_cleanly_with_final_score(self):
+        out, _ = self.run_shell("")
+        self.assertIn("Final score", out)
+
+    def test_expired_clock_ends_session(self):
+        self.clock = ExpiringClock()
+        out, _ = self.run_shell("status\n")
+        self.assertIn("Time is up", out)
+        self.assertIn("Final score", out)
+
+    def test_skip_past_last_in_practice_ends_cleanly(self):
+        out, s = self.run_shell("skip\nskip\n", practice=True)
+        self.assertTrue(s.finished)
+        self.assertEqual(out.count("Final score"), 1)
+
+    def test_practice_status_unlimited(self):
+        out, _ = self.run_shell("status\nquit\n", practice=True)
+        self.assertIn("unlimited", out)
+
+    def test_grademe_without_current_exercise_does_not_crash(self):
+        session = Session(self.exos, "04", random.Random(0), clock=self.clock)
+        out = io.StringIO()
+        sh = ExamShell(session, self.work, self.store, stdin=io.StringIO(""), stdout=out)
+        session.submit(True)
+        session.submit(True)
+        sh.do_grademe("")
+        self.assertIn("No current exercise", out.getvalue())
+
+    def test_quit_prints_final_score_once(self):
+        out, _ = self.run_shell("quit\n")
+        self.assertEqual(out.count("Final score"), 1)
+
+    def test_finishing_all_levels_ends(self):
+        out, s = self.run_shell(
+            "grademe\ngrademe\n",
+            writes={"one": "def inc(x): return x + 1\n", "two": "def inc(x): return x + 1\n"})
+        self.assertTrue(s.finished)
+        self.assertIn("Final score: 100", out)
+        self.assertEqual(self.store.data["sessions"][-1]["score"], 2)
+
+
+if __name__ == "__main__":
+    unittest.main()
