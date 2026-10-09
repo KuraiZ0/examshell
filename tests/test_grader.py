@@ -156,5 +156,29 @@ class ForbiddenTest(unittest.TestCase):
         self.assertEqual(check_forbidden("sort(x)\n", ["list.sort()"]), [])
 
 
+class HelperExampleTest(unittest.TestCase):
+    SUBJ = {
+        "name": "py_pair", "file": "py_pair.py",
+        "signature": "def compress(s: str) -> str:",
+        "examples": [
+            {"input": 'compress("aab")', "output": '"a2b"'},
+            {"input": 'decompress("a2b")', "output": '"aab"'},
+        ],
+        "forbidden": [],
+    }
+
+    def test_helper_defined_passes(self):
+        src = ('def compress(s):\n    return "a2b"\n'
+               'def decompress(s):\n    return "aab"\n')
+        r = grade(self.SUBJ, write("py_pair.py", src))
+        self.assertTrue(r.passed, r)
+
+    def test_helper_missing_fails_examples_layer(self):
+        r = grade(self.SUBJ, write("py_pair.py", 'def compress(s):\n    return "a2b"\n'))
+        self.assertFalse(r.passed)
+        self.assertEqual(r.layer, "examples")
+        self.assertNotIn("Traceback", " ".join(r.details))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -32,10 +32,13 @@ def mode_examples(user, func, examples_json):
     if not hasattr(mod, func):
         return emit({"error": f"function '{func}' not found in your file"})
     fn = getattr(mod, func)
+    # examples may call sibling functions (e.g. compress/decompress)
+    scope = {k: v for k, v in vars(mod).items() if callable(v) and not k.startswith("_")}
+    scope[func] = fn
     results = []
     for ex in examples:
         try:
-            got = eval(ex["input"], {"__builtins__": __builtins__}, {func: fn})
+            got = eval(ex["input"], {"__builtins__": __builtins__}, scope)
         except Exception as e:
             results.append({"ok": False, "input": ex["input"],
                             "want": ex["output"], "got": f"{type(e).__name__}: {e}"})
