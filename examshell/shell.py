@@ -1,6 +1,8 @@
 import cmd
+import shutil
 import sys
 
+from examshell.banner import LINES, WIDTH
 from examshell.grader import grade
 from examshell.subjects import render_subject
 
@@ -43,6 +45,10 @@ class ExamShell(cmd.Cmd):
         if self.tty:
             self.stdout.write("\033[2J\033[H")
 
+    def _banner(self):
+        if self.tty and shutil.get_terminal_size().columns >= WIDTH:
+            self.say("\n".join(LINES) + "\n")
+
     def say(self, text=""):
         self.stdout.write(text + "\n")
 
@@ -65,6 +71,7 @@ class ExamShell(cmd.Cmd):
 
     def _greet(self):
         self._clear()
+        self._banner()
         self.say(f"{BAR}\n        EXAM TRAINER  (Python)\n{BAR}\n")
         self.say("   Type 'start' to begin the exam")
         self.say("   Type 'quit'  to exit\n" + BAR + "\n")
@@ -97,6 +104,7 @@ class ExamShell(cmd.Cmd):
         if not stub.exists():
             stub.write_text(ex.subject["signature"] + "\n    pass\n", encoding="utf-8")
         self._clear()
+        self._banner()
         left = "unlimited" if self.practice else _fmt(s.remaining())
         self.say(BAR)
         self.say(f"  Level {s.stage}/{s.levels[-1]}  |  {self.c(C, ex.name)}")
