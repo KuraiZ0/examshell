@@ -52,6 +52,11 @@ class Session:
             self._idx += 1
             self._pick()
 
+    def skip(self):
+        if self.current is not None:
+            self._idx += 1
+            self._pick()
+
     def points_for_level(self, i):
         n = max(1, len(self.levels))
         return 100 // n + (1 if i < 100 % n else 0)
@@ -62,6 +67,9 @@ class Session:
     def register_failure(self):
         self.fail_count += 1
         self._last_fail = self.clock()
+
+    def clear_cooldown(self):
+        self._last_fail = None
 
     def cooldown(self):
         return INITIAL_COOLDOWN * 2 ** max(0, self.fail_count - 1)

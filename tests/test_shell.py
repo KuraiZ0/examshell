@@ -68,8 +68,24 @@ class ShellTest(unittest.TestCase):
     def test_subject_file_written_and_displayed(self):
         out, s = self.run_shell("subject\nquit\n")
         self.assertIn("Assignment name  : one", out)
-        self.assertTrue((self.work / "subjects" / "one" / "one.txt").exists())
-        self.assertTrue((self.work / "rendu" / "one" / "one.py").exists())
+
+    def test_work_files_removed_after_session(self):
+        self.run_shell("quit\n", writes={"one": "x = 1\n"})
+        self.assertFalse((self.work / "rendu").exists())
+        self.assertFalse((self.work / "subjects").exists())
+
+    def test_nocd_requires_cheat(self):
+        out, s = self.run_shell("nocd\nquit\n")
+        self.assertIn("Unknown command: nocd", out)
+
+    def test_nocd_removes_cooldown(self):
+        bad = {"one": "def inc(x): return x\n"}
+        out, s = self.run_shell("grademe\ngrademe\nquit\n", writes=bad)
+        self.assertIn("Cooldown active", out)
+        self.assertNotIn("Cheat mode", out)
+        out, s = self.run_shell("cheat\ngrademe\nnocd\ngrademe\nquit\n", writes=bad)
+        self.assertIn("Cooldown removed", out)
+        self.assertNotIn("Cooldown active", out)
 
     def test_grademe_fail_then_pass_advances(self):
         out, s = self.run_shell("grademe\n", writes={"one": "def inc(x): return x\n"})

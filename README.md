@@ -17,7 +17,7 @@ Options :
 
 - `--rank 03|04|05` : rank à passer (demandé au lancement si absent)
 - `--lang en|fr` : langue des sujets (défaut : `en`)
-- `--workdir DIR` : dossier de travail contenant `subjects/<exo>/<exo>.txt` (sujet) et `rendu/` (défaut : dossier courant)
+- `--workdir DIR` : dossier de travail contenant `subjects/<exo>.txt` (sujet) et `rendu/` (défaut : dossier courant)
 - `--seed N` : graine du tirage, pour rejouer le même tirage
 
 En mode `practice`, on peut aussi viser un exercice précis : `bin/examshell practice <exo>`.
@@ -34,8 +34,20 @@ Dans le dossier de travail, à l'emplacement `rendu/<exo>/<fichier>`
 - `status` : état de la session (niveau, temps restant)
 - `quit` : quitte (Ctrl-C ne termine pas l'examen : il revient à l'invite ; Ctrl-D termine la session)
 
-En `practice`, deux commandes de plus : `solution` (affiche la solution de
-référence) et `skip` (abandonne l'exercice sans le valider).
+En examen, la commande cachée `cheat` active/désactive le mode cheat ;
+il débloque `nocd`, qui supprime le cooldown de `grademe`.
+
+En `practice`, trois commandes de plus :
+
+- `hint` : indice progressif, un niveau de plus à chaque appel (approche
+  → cas limites → squelette du code sans les expressions), sans jamais
+  révéler la solution complète ;
+- `solution` : affiche la solution de référence ;
+- `skip` : abandonne l'exercice sans le valider.
+
+Des indices écrits à la main peuvent être ajoutés dans `subject.json`
+(`"hints": ["..."]` ou `{"fr": [...], "en": [...]}`), affichés avant les
+indices générés.
 
 ## Comment fonctionne la correction
 

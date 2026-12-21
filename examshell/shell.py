@@ -5,6 +5,7 @@ import sys
 
 from examshell.banner import LINES
 from examshell.grader import grade
+from examshell.hints import build_hints
 from examshell.subjects import render_subject
 
 
@@ -42,7 +43,10 @@ class ExamShell(cmd.Cmd):
         self.store = store
         self.lang = lang
         self.practice = practice
+        self.cheat = False
         self._ended = False
+        self._hints = []
+        self._hint_idx = 0
         self.tty = bool(getattr(self.stdout, "isatty", lambda: False)()
                         and getattr(self.stdin, "isatty", lambda: False)())
         if practice:
@@ -108,8 +112,9 @@ class ExamShell(cmd.Cmd):
         if ex is None:
             return
         s = self.session
+        self._hints, self._hint_idx = [], 0
         text = render_subject(ex.subject, self.lang)
-        d = self.workdir / "subjects" / ex.name
+        d = self.workdir / "subjects"
         d.mkdir(parents=True, exist_ok=True)
         (d / f"{ex.name}.txt").write_text(text, encoding="utf-8")
         rendu = self.workdir / "rendu" / ex.name
@@ -124,11 +129,13 @@ class ExamShell(cmd.Cmd):
         self.say(f"  Level {s.stage}/{s.levels[-1]}  |  {self.c(C, ex.name)}")
         self.say(f"  Score: {self.c(G, str(s.score()) + '/100')}  |  Time left: {left}")
         self.say(BAR + "\n")
-        self.say(f"  Subject: {self.c(G, f'subjects/{ex.name}/{ex.name}.txt')}")
+        self.say(f"  Subject: {self.c(G, f'subjects/{ex.name}.txt')}")
         self.say(f"  Turn in: {self.c(G, f'rendu/{ex.name}/{ex.subject['file']}')}\n")
         cmds = "grademe  status  subject  help  quit"
         if self.practice:
-            cmds += "  solution  skip"
+            cmds += "  hint  solution  skip"
+        if self.cheat:
+            cmds += "  nocd"
         self.say(f"  Commands: {cmds}\n")
 
     def _finish(self):
@@ -136,6 +143,8 @@ class ExamShell(cmd.Cmd):
             return
         self._ended = True
         s = self.session
+        for sub in ("rendu", "subjects"):
+            shutil.rmtree(self.workdir / sub, ignore_errors=True)
         try:
             if not self.practice:
                 self.store.record_session(s.rank, s.passed_levels, len(s.levels), s.elapsed())
@@ -200,7 +209,10 @@ class ExamShell(cmd.Cmd):
         self.say("  subject   show the current subject")
         self.say("  quit      abort and show final score")
         if self.practice:
+            self.say("  hint      next progressive hint (approach, edge cases, skeleton)")
             self.say("  solution  show the reference solution\n  skip      next exercise")
+        if self.cheat:
+            self.say("  nocd      (cheat) remove the grademe cooldown")
         self.say("")
 
     def do_subject(self, arg):
@@ -269,6 +281,45 @@ class ExamShell(cmd.Cmd):
             return
         if self.session.finished:
             return
-        self.session._idx += 1
-        self.session._pick()
+        self.session.skip()
         self._present()
+
+    def do_cheat(self, arg):
+        """(hidden) Toggle cheat mode in the exam."""
+        if self.practice:
+            self.say("Unknown command: cheat")
+            return
+        self.cheat = not self.cheat
+        self.say(self.c(Y, f"  Cheat mode {'ON  (nocd available)' if self.cheat else 'OFF'}."))
+
+    def do_nocd(self, arg):
+        """(cheat) Remove the grademe cooldown."""
+        if not self.cheat:
+            self.say("Unknown command: nocd")
+            return
+        self.session.clear_cooldown()
+        self.say(self.c(Y, "  Cooldown removed."))
+
+    def do_hint(self, arg):
+        """(practice) Reveal the next hint for the current exercise."""
+        if not self.practice:
+            self.say("Unknown command: hint")
+            return
+        ex = self.session.current
+        if ex is None:
+            return
+        if not self._hints:
+            src = (ex.solution_path.read_text(encoding="utf-8")
+                   if ex.solution_path.exists() else "")
+            self._hints = build_hints(ex.subject, src, self.lang)
+        if not self._hints:
+            self.say("No hint available for this exercise.")
+            return
+        if self._hint_idx >= len(self._hints):
+            self.say(self.c(Y, "  No more hints. Type 'solution' if you really are stuck."))
+            return
+        self._hint_idx += 1
+        self.say(self.c(Y, f"\n  Hint {self._hint_idx}/{len(self._hints)}"))
+        for line in self._hints[self._hint_idx - 1].splitlines():
+            self.say(f"  {line}")
+        self.say("")
